@@ -1,12 +1,15 @@
 #include "Cavaleiro.hpp"
 #include "Jogador.hpp"
+#include <cmath>
 
 namespace Castelos_e_ruinas {
     namespace Entidades {
         namespace Personagens {
 
             Cavaleiro::Cavaleiro(const sf::Vector2f pos, const sf::Vector2f tam):
-                Inimigo(pos,tam,IDs::ID::cavaleiro),raio()
+                Inimigo(pos,tam,IDs::ID::cavaleiro),
+                raioDash(RAIO_DASH_CAVALEIRO),
+                folego(1)
             {
                 sf::Texture* text = carregarText("../assets/cavaleiro.png");
                 if(text != NULL)
@@ -22,10 +25,30 @@ namespace Castelos_e_ruinas {
             Cavaleiro::~Cavaleiro() {
             }
 
-            //Usa a movimentação criada na classe Inimigo
             void Cavaleiro::executar() {
                 if(coolDown > 0)
                     coolDown--; 
+
+                if (jogador != NULL) {
+                sf::Vector2f posJogador = jogador->getPos();
+                sf::Vector2f posCavaleiro = getPos();
+
+                float distX = std::fabs(posJogador.x - posCavaleiro.x);
+                float distY = std::fabs(posJogador.y - posCavaleiro.y);
+
+                if (distX <= raioDash && distY <= raioDash && folego == 1) {
+                    //Impulso do dash e consome o fôlego para não repetir
+                    setVelX(VELOCIDADE_DASH_CAVALEIRO);
+                    folego = 2;
+                }
+                else if (folego >= 2) {
+                    folego++;
+                if (folego > 20) { //Pra fazer o dash durar alguns frames, depois para sozinho
+                        setVelX(VELOCIDADE_CAVALEIRO_X);                            
+                        folego = 0; //Esgota e não recupera
+                        }
+                    }
+                }                
                 mover();
                 atualizaBarraVida();
             }
