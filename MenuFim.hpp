@@ -22,6 +22,7 @@ namespace Castelos_e_ruinas{
 
         class MenuFim:public Menu{
         private:
+            Botoes::Texto titulo;
             std::ofstream arquivoEntrada;
             Botoes::Texto textoDigite;
             Botoes::Texto nomeExibido;

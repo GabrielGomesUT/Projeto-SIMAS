@@ -1,5 +1,5 @@
 #include "Dragao.hpp"
-#include "Projetil.hpp" 
+#include "BolaDeFogo.hpp" //Falta fazermos
 #include "Jogador.hpp"
 #include <cmath>
 
@@ -8,9 +8,7 @@ namespace Castelos_e_ruinas {
         namespace Personagens {
 
             Dragao::Dragao(const sf::Vector2f pos, const sf::Vector2f tam, Jogador* pJog) :
-                Inimigo(pos, tam,IDs::ID::dragao),
-                pProjetil(NULL),
-                tempo_disparo(0.0f)
+                Inimigo(pos, tam,IDs::ID::dragao),pProjetil(NULL),tempo_disparo(0)
             {
                 sf::Texture* text = carregarText("../assets/dragao.png");
                 corpo.setTexture(text);
@@ -36,7 +34,7 @@ namespace Castelos_e_ruinas {
                 buffer >> tempo_disparo;
             }
 
-            /*void Dragao::setProjetil(Projetil* pProj) {
+            void Dragao::setProjetil(BolaDeFogo* pProj) {
               if (pProj != NULL) {
                     pProjetil = pProj;
                 }
@@ -65,22 +63,20 @@ namespace Castelos_e_ruinas {
                 mover();
                 if(coolDown > 0)
                     coolDown--;
-                //tempo_disparo += dt;
+                tempo_disparo ++;
                 if (tempo_disparo >= INTERVALO_DISPARO) {
                     atirar();
                     tempo_disparo = 0;
                 }
+                gravidade();
+                antigravidade();
                 atualizaBarraVida();
             }
 
             void Dragao::atirar() {
-                //Garanti que tem projetil para atirar, que o jogador existe e que o projetil não está ativo (ainda não foi lançado)
                 if (pProjetil != NULL && jogador != NULL && !pProjetil->getAtivo()) {
-                    sf::Vector2f posBoca(
-                        corpo.getPosition().x + corpo.getSize().x / 2.0f,
-                        corpo.getPosition().y + corpo.getSize().y
+                    sf::Vector2f posBoca(corpo.getPosition().x + corpo.getSize().x / 2.0f,corpo.getPosition().y + corpo.getSize().y
                     );
-
                     pProjetil->lancar(posBoca, jogador);
                 }
             }
@@ -95,7 +91,7 @@ namespace Castelos_e_ruinas {
             }
 
             void Dragao::salvar() {
-                Personagem::salvarDataBuffer();
+                Inimigo::salvarDataBuffer();
                 if(buffer != nullptr){
                     *buffer << tempo_disparo << "\n";
                 }

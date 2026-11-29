@@ -6,8 +6,7 @@ namespace Castelos_e_ruinas{
     namespace Entidades{
         class Entidade;
         class Piso;
-        class Projetil;
-
+        class BolaDeFogo;
         namespace Obstaculos{
             class Obstaculo;
         }
@@ -27,7 +26,7 @@ namespace Castelos_e_ruinas{
             std::vector<Entidades::Personagens::Inimigo*>* pListaInimigos;
             std::vector<Entidades::Obstaculos::Obstaculo*>* pListaObstaculos;
             std::vector<Entidades::Piso*>* pListaPisos;
-            std::vector<Entidades::Projetil*>* pListaProjeteis;
+            std::vector<Entidades::BolaDeFogo*>* pListaProjeteis;
             
             sf::Vector2f calculaColisao(Entidades::Entidade* pE1, Entidades::Entidade* pE2);
             bool checaColisao(Entidades::Entidade* pE1, Entidades::Entidade* pE2);

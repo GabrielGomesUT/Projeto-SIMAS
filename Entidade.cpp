@@ -16,7 +16,7 @@ namespace Castelos_e_ruinas{
         }
 
         void Entidade::inicializa(std::ifstream& buffer){
-            buffer >> x >> y >> vel.x >> vel.y >> ativo >> coolDown;
+            buffer >> x >> y >> ativo >> vel.x  >> vel.y  >> coolDown;
             setPos(sf::Vector2f(x, y));
         }
 
@@ -71,6 +71,12 @@ namespace Castelos_e_ruinas{
         void Entidade::gravidade(){
             vel.y += GRAVIDADE;
             y += vel.y;
+            corpo.setPosition(x,y);
+        }
+
+        void Entidade::antigravidade(){
+            y -= vel.y;
+            vel.y = 0.0f;
             corpo.setPosition(x,y);
         }
     }

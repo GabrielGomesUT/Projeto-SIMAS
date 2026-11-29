@@ -10,7 +10,8 @@ namespace Castelos_e_ruinas{
     namespace Menus{
 
         MenuPrincipal::MenuPrincipal():
-        Menu(sf::Vector2f(0.0f,0.0f),sf::Vector2f(LARGURA_TELA,ALTURA_TELA),IDs::ID::menuPrincipal){
+        Menu(sf::Vector2f(0.0f,0.0f),sf::Vector2f(LARGURA_TELA,ALTURA_TELA),IDs::ID::menuPrincipal),titulo(sf::RectangleShape(sf::Vector2f(TAM_TITULO_X,TAM_TITULO_Y))){
+            titulo.setPosition(sf::Vector2f(LARGURA_TELA/2.0f - TAM_TITULO_X/2.0f, 100.0f));
             criarFundo();
             criarBotoes();
         }

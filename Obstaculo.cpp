@@ -75,12 +75,6 @@ namespace Castelos_e_ruinas{
                     }
                 }
             }
-
-            void Obstaculo::antigravidade(){
-                y -= vel.y;
-                vel.y = 0.0f;
-                corpo.setPosition(x,y);
-            }
         }
     }
 }

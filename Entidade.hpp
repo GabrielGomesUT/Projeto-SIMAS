@@ -16,11 +16,11 @@ namespace Castelos_e_ruinas{
             sf::Vector2f vel;
             static std::ostream* buffer;
             void salvarDataBuffer();
+            void inicializa(std::ifstream& buffer);
         public:
             Entidade(const sf::Vector2f pos,const sf::Vector2f tam,IDs::ID ID);
             virtual ~Entidade();
             static void setBuffer(std::ostream* pBuffer);
-            void inicializa(std::ifstream& buffer);
             sf::Vector2f getPos() const;
             void setPos(sf::Vector2f Pos);
             sf::Vector2f getTam() const;
@@ -31,6 +31,7 @@ namespace Castelos_e_ruinas{
             sf::Vector2f getVel();
             bool getAtivo();
             void gravidade();
+            void antigravidade();
             virtual void executar() = 0;
             virtual void salvar() = 0;
         };

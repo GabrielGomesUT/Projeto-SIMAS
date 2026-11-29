@@ -57,9 +57,9 @@ namespace Castelos_e_ruinas{
             int cont = 0;
             for(int i = 0; i < LEs.getTam();i++){
                 Entidades::Entidade* pAux = operator[](i);
-                if((pAux->getID() == IDs::ID::cavaleiro) || (pAux->getID() == IDs::ID::zumbi) || (pAux->getID() == IDs::ID::dragao)){
-                    if(pAux->getAtivo())
-                        cont++;
+                if(pAux != NULL && pAux->getAtivo())
+                    if((pAux->getID() == IDs::ID::cavaleiro) || (pAux->getID() == IDs::ID::zumbi) || (pAux->getID() == IDs::ID::dragao)){
+                            cont++;
                 }
             }
             return cont;

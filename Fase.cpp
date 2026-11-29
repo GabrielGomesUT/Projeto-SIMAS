@@ -45,9 +45,10 @@ namespace Castelos_e_ruinas{
         }
 
         void Fase::carregarJogada(const std::string& caminhoArquivo){
-            std::ifstream arquivo(caminhoArquivo);
-            if (!arquivo.is_open()) return;
-
+            std::ifstream arquivo;
+            arquivo.open(caminhoArquivo);
+            if (!arquivo.is_open()) 
+                return;
             int idFase = 0;
             int idEnt = 0;
             arquivo >> idFase;
@@ -70,18 +71,23 @@ namespace Castelos_e_ruinas{
                     lista_entes.incluirEntidades(static_cast<Entidades::Entidade*>(pCav));
                 }
                 else if (id == IDs::ID::plataforma) {
-                    Entidades::Entidade* pPlat = new Entidades::Obstaculos::Plataforma(sf::Vector2f(0.0f, 0.0f), sf::Vector2f(TAM_TILE, TAM_TILE));
+                    Entidades::Obstaculos::Plataforma* pPlat = new Entidades::Obstaculos::Plataforma(sf::Vector2f(0.0f, 0.0f), sf::Vector2f(2 * TAM_TILE, 65.0f));
                     pPlat->inicializa(arquivo);
                     lista_entes.incluirEntidades(static_cast<Entidades::Entidade*>(pPlat));
                 }
                 else if (id == IDs::ID::piso) {
-                    Entidades::Piso* pPiso = new Entidades::Piso(sf::Vector2f(0.0f, 0.0f), sf::Vector2f(TAM_TILE, TAM_TILE));
+                    Entidades::Piso* pPiso = new Entidades::Piso(sf::Vector2f(0.0f, 0.0f), sf::Vector2f(TAM_TILE,2 * TAM_TILE));
                     pPiso->inicializa(arquivo);
                     lista_entes.incluirEntidades(static_cast<Entidades::Entidade*>(pPiso));
                 }
                 else {
                     criarEntidadeEspecifica(id, arquivo);
                 }
+
+                if (pJog1 != NULL)
+                    lista_entes.setJogEnt(pJog1);
+                if (pJog2 != NULL)
+                    lista_entes.setJogEnt(pJog2);
             }
 
             arquivo.close();
@@ -115,7 +121,7 @@ namespace Castelos_e_ruinas{
 
         void Fase::salvarJogada(){
             std::ofstream arquivo;
-            arquivo.open("../arquivo/save.txt");
+            arquivo.open("../arquivo/save.txt",std::ios::out | std::ios::trunc);
             if(!arquivo.is_open()){
                 cerr<<"Erro ao abrir arquivo"<<endl;
                 return;

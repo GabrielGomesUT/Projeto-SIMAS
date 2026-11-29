@@ -63,7 +63,6 @@ namespace Castelos_e_ruinas{
 
                     pGEstados->removerEstado();
                     pGEstados->removerEstado();
-                    pGEstados->removerEstado();
                     break;
             }
         }

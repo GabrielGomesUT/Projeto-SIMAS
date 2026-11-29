@@ -24,6 +24,7 @@ namespace Castelos_e_ruinas{
             menuJogador,    //16
             menuColocacao,  //17
             menuCarregarSave,   //18
+            BolaDeFogo, //19
         };
     }
 }

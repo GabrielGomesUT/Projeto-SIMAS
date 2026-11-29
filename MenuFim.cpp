@@ -12,8 +12,10 @@ namespace Castelos_e_ruinas{
         MenuFim::MenuFim():
         Menu(sf::Vector2f(0.0f,0.0f),sf::Vector2f(LARGURA_TELA,ALTURA_TELA),IDs::ID::menuFim),textoDigite(*(this->carregarFont("../fontes/MedievalSharp-Regular.ttf")),"Digite seu nome...",50),
         pontuacao(*(this->carregarFont("../fontes/MedievalSharp-Regular.ttf")),"Pontuacao",40),
-        nomeExibido(*(this->carregarFont("../fontes/arial.ttf")),"",50)
+        nomeExibido(*(this->carregarFont("../fontes/arial.ttf")),"",50),titulo(*(this->carregarFont("../fontes/CinzelDecorative-Regular.ttf")),"FIM DE JOGO",70)
         {
+            titulo.setPos(sf::Vector2f(LARGURA_TELA/2.0f - titulo.getTam().x/2.0f, 60.0f));
+            titulo.setCorTexto(sf::Color::Red);
             textoDigite.setPos(sf::Vector2f(LARGURA_TELA/2.0f - textoDigite.getTam().x, 430.0f));
             nomeExibido.setPos(sf::Vector2f(LARGURA_TELA / 2.0f, 430.0f));
             pontuacao.setPos(sf::Vector2f((LARGURA_TELA - pontuacao.getTam().x) / 2.0f, 550.0f));
@@ -36,9 +38,6 @@ namespace Castelos_e_ruinas{
 
         void MenuFim::criarFundo(){
             corpo.setFillColor(sf::Color::Black);
-            sf::Texture* tex = carregarText("../assets/tituloFim.png");
-            titulo.setTexture(tex);
-            titulo.setSize(sf::Vector2f(800.0f,300.0f));
         }
 
         void MenuFim::salvarColocacao(){
@@ -99,11 +98,9 @@ namespace Castelos_e_ruinas{
                 case 0:
                     salvarColocacao();
                     pGEstados->removerEstado();
-                    pGEstados->removerEstado();
                     break;
 
                 case 1:
-                    pGEstados->removerEstado();
                     pGEstados->removerEstado();
                     break;
             }
@@ -112,7 +109,7 @@ namespace Castelos_e_ruinas{
         void MenuFim::executar(){
             Gerenciadores::Gerenciador_Grafico* pGG = pGG->getGerenciadorGrafico();
             this->desenhar();
-            pGG->desenharTitulo(titulo);
+            pGG->desenharTexto(&titulo);
             this->desenharBotoes();
             pGG->desenharTexto(&textoDigite);
             pGG->desenharTexto(&nomeExibido);

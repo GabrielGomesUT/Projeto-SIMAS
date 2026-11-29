@@ -4,6 +4,7 @@
 #include "Jogador.hpp"
 #include "Inimigo.hpp"
 #include "Obstaculo.hpp"
+#include "BolaDeFogo.hpp"
 #include "Piso.hpp"
 #include "ListaEntidades.hpp"
 #include "ID.hpp"
@@ -20,7 +21,7 @@ namespace Castelos_e_ruinas {
             pListaInimigos = new std::vector<Entidades::Personagens::Inimigo*>();
             pListaObstaculos = new std::vector<Entidades::Obstaculos::Obstaculo*>();
             pListaPisos = new std::vector<Entidades::Piso*>();
-            pListaProjeteis = new std::vector<Entidades::Projetil*>();
+            pListaProjeteis = new std::vector<Entidades::BolaDeFogo*>();
         }
 
         GerenciadorColisoes::~GerenciadorColisoes() {
@@ -43,8 +44,8 @@ namespace Castelos_e_ruinas {
                     pListaObstaculos->push_back(dynamic_cast<Entidades::Obstaculos::Obstaculo*>(pAux));
                 else if(pAux->getID() == IDs::ID::piso)
                     pListaPisos->push_back(dynamic_cast<Entidades::Piso*>(pAux));
-                else if(pAux->getID() == IDs::ID::projetil)
-                    pListaProjeteis->push_back(dynamic_cast<Entidades::Projetil*>(pAux));
+                 else if(pAux->getID() == IDs::ID::BolaDeFogo)
+                    pListaProjeteis->push_back(dynamic_cast<Entidades::BolaDeFogo*>(pAux));
             }
         }
 
@@ -203,13 +204,76 @@ namespace Castelos_e_ruinas {
                         pJogador->setPos(sf::Vector2f(LARGURA_TELA - pJogador->getTam().x,pJogador->getPos().y));               
                 }
             }
-             if (pListaInimigos != NULL) {
+            if (pListaInimigos != NULL) {
                 for (std::size_t i = 0; i < pListaInimigos->size(); i++) {
                     Entidades::Personagens::Inimigo* pInimigo = (*pListaInimigos)[i];
                     if(pInimigo->getPos().x < 0)
                         pInimigo->setPos(sf::Vector2f(0.0f,pInimigo->getPos().y));
                     else if((pInimigo->getPos().x + pInimigo->getTam().x) > LARGURA_TELA)
                         pInimigo->setPos(sf::Vector2f(LARGURA_TELA - pInimigo->getTam().x,pInimigo->getPos().y)); 
+                }
+            }
+            if (pListaJogadores != NULL) {
+                for (std::size_t i = 0; i < pListaJogadores->size(); i++) {
+                    Entidades::Personagens::Jogador* pJogador = (*pListaJogadores)[i];
+                    if(pJogador->getPos().x < 0)
+                        pJogador->setPos(sf::Vector2f(0.0f,pJogador->getPos().y));
+                    else if((pJogador->getPos().x + pJogador->getTam().x) > LARGURA_TELA)
+                        pJogador->setPos(sf::Vector2f(LARGURA_TELA - pJogador->getTam().x,pJogador->getPos().y));               
+                }
+            }
+            if (pListaProjeteis != NULL) {
+                for (std::size_t i = 0; i < pListaProjeteis->size(); i++) {
+                    Entidades::BolaDeFogo* pProjetil = (*pListaProjeteis)[i];
+                    if(pProjetil->getPos().x < 0)
+                        pProjetil->setPos(sf::Vector2f(0.0f,pProjetil->getPos().y));
+                    else if((pProjetil->getPos().x + pProjetil->getTam().x) > LARGURA_TELA)
+                        pProjetil->setPos(sf::Vector2f(LARGURA_TELA - pProjetil->getTam().x,pProjetil->getPos().y)); 
+                }
+            }
+        }
+
+        void GerenciadorColisoes::tratarColisoesJogsProj() {
+            if (pListaProjeteis == NULL) return;
+
+            for (std::size_t i = 0; i < pListaProjeteis->size(); i++) {
+                Entidades::BolaDeFogo* pProj = (*pListaProjeteis)[i];
+                if (pProj == NULL || !pProj->getAtivo()) continue;
+
+                //Colisão com Jogador
+                if (pListaJogadores != NULL) {
+                    for (std::size_t j = 0; j < pListaJogadores->size(); j++) {
+                        Entidades::Personagens::Jogador* pJogador = (*pListaJogadores)[j];
+                        if (pJogador != NULL && checaColisao(pProj, pJogador)) {
+                            pProj->danificar(pJogador);
+                            break;
+                        }
+                    }
+                }
+
+                if (!pProj->getAtivo()) continue;
+
+                if (pListaPisos != NULL) {
+                    for (std::size_t j = 0; j < pListaPisos->size(); j++) {
+                        Entidades::Piso* pPiso = (*pListaPisos)[j];
+                        if (pPiso != NULL && checaColisao(pProj, pPiso)) {
+                            pProj->desativar();
+                            break;
+                        }
+                    }
+                }
+
+                if (!pProj->getAtivo()) continue;
+
+                //Colisão com Obstáculos 
+                if (pListaObstaculos != NULL) {
+                    for (std::size_t j = 0; j < pListaObstaculos->size(); j++) {
+                        Entidades::Obstaculos::Obstaculo* pObs = (*pListaObstaculos)[j];
+                        if (pObs != NULL && checaColisao(pProj, pObs)) {
+                            pProj->desativar();
+                            break;
+                        }
+                    }
                 }
             }
         }

@@ -59,5 +59,6 @@ add_executable(MeuJogoFinal
     MenuJogador.cpp
     MenuColocacao.cpp
     MenuCarregarSave.cpp
+    BolaDeFogo.cpp
 )
 target_link_libraries(MeuJogoFinal PRIVATE sfml-graphics sfml-window sfml-system)
