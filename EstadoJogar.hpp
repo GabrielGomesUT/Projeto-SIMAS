@@ -10,12 +10,13 @@ namespace Castelos_e_ruinas{
         class EstadoJogar:public Estado{
         private:
             Fases::Fase* pFase;
-            void criarCidadeMedieval();
-            void criarCastelo();
+            IDs::ID ID_Fase;
         public:
             EstadoJogar(const IDs::ID ID);
             ~EstadoJogar();
             void setJogadores(Entidades::Personagens::Jogador* pJ,Entidades::Personagens::Jogador* pJ2);
+            void criarFase();
+            void criarFase(const std::string& caminhoArquivo);
             Entidades::Personagens::Jogador* getJogador1();
             Entidades::Personagens::Jogador* getJogador2();
             Fases::Fase* getFase();

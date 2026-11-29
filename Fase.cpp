@@ -39,6 +39,54 @@ namespace Castelos_e_ruinas{
             lista_entes.incluirEntidades(static_cast<Entidades::Entidade*>(pPiso));
         }
 
+        void Fase::criarCenario(){
+            criarInimigos();
+            criarObstaculos();
+        }
+
+        void Fase::carregarJogada(const std::string& caminhoArquivo){
+            std::ifstream arquivo(caminhoArquivo);
+            if (!arquivo.is_open()) return;
+
+            int idFase = 0;
+            int idEnt = 0;
+            arquivo >> idFase;
+            bool eh_jogador1 = true;
+            while (arquivo >> idEnt) {
+                IDs::ID id = static_cast<IDs::ID>(idEnt);
+
+                if (id == IDs::ID::jogador) {
+                    if ((pJog1 != NULL) && (eh_jogador1))  {
+                        pJog1->inicializa(arquivo);
+                        eh_jogador1 = false;
+                    }
+                    else{
+                        pJog2->inicializa(arquivo);
+                    }
+                }
+                else if (id == IDs::ID::cavaleiro) {
+                    Entidades::Personagens::Cavaleiro* pCav = new Entidades::Personagens::Cavaleiro(sf::Vector2f(0.0f, 0.0f), sf::Vector2f(50.0f, 70.0f));
+                    pCav->inicializa(arquivo);
+                    lista_entes.incluirEntidades(static_cast<Entidades::Entidade*>(pCav));
+                }
+                else if (id == IDs::ID::plataforma) {
+                    Entidades::Entidade* pPlat = new Entidades::Obstaculos::Plataforma(sf::Vector2f(0.0f, 0.0f), sf::Vector2f(TAM_TILE, TAM_TILE));
+                    pPlat->inicializa(arquivo);
+                    lista_entes.incluirEntidades(static_cast<Entidades::Entidade*>(pPlat));
+                }
+                else if (id == IDs::ID::piso) {
+                    Entidades::Piso* pPiso = new Entidades::Piso(sf::Vector2f(0.0f, 0.0f), sf::Vector2f(TAM_TILE, TAM_TILE));
+                    pPiso->inicializa(arquivo);
+                    lista_entes.incluirEntidades(static_cast<Entidades::Entidade*>(pPiso));
+                }
+                else {
+                    criarEntidadeEspecifica(id, arquivo);
+                }
+            }
+
+            arquivo.close();
+        }
+
         void Fase::incluirJogador(Entidades::Personagens::Jogador* pJ,Entidades::Personagens::Jogador* pJ2){
             if(pJog1 == NULL)
                 pJog1 = pJ;
@@ -65,8 +113,23 @@ namespace Castelos_e_ruinas{
             lista_entes.desenhar();
         }
 
-        void Fase::salvar(){
-
+        void Fase::salvarJogada(){
+            std::ofstream arquivo;
+            arquivo.open("../arquivo/save.txt");
+            if(!arquivo.is_open()){
+                cerr<<"Erro ao abrir arquivo"<<endl;
+                return;
+            }
+            arquivo << static_cast<int>(this->id) << "\n";
+            Entidades::Entidade::setBuffer(&arquivo);
+            for(int i = 0; i < lista_entes.getTam(); i++){
+                Entidades::Entidade* pEnt = lista_entes[i];
+                if(pEnt != nullptr){
+                    pEnt->salvar();
+                }
+            }
+            Entidades::Entidade::setBuffer(NULL);
+            arquivo.close();
         }
 
         void Fase::conectaEntidadesGC(){

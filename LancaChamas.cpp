@@ -24,6 +24,11 @@ namespace Castelos_e_ruinas {
             LancaChamas::~LancaChamas() {
             }
 
+            void LancaChamas::inicializa(std::ifstream& buffer){
+                Obstaculo::inicializa(buffer);
+                buffer >> desaceleracao >> tempoDano >> contadorDano >> aleatorioChamas;
+            }
+
             void LancaChamas::executar() {
                 gravidade();
                 antigravidade();
@@ -35,6 +40,10 @@ namespace Castelos_e_ruinas {
             }
 
             void LancaChamas::salvar() {
+                Obstaculo::salvarDataBuffer();
+                if(buffer != nullptr){
+                    *buffer << desaceleracao << tempoDano << contadorDano << aleatorioChamas << "\n";
+                }
             }
 
             void LancaChamas::obstaculizar(Personagens::Jogador* p) {

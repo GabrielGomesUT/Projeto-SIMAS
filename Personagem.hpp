@@ -16,6 +16,7 @@ namespace Castelos_e_ruinas{
             public:
                 Personagem(const sf::Vector2f pos, const sf::Vector2f tam, IDs::ID ID);
                 virtual ~Personagem();
+                void inicializa(std::ifstream& buffer);
                 void salvarDataBuffer();
                 virtual void executar() = 0;
                 virtual void mover() = 0;

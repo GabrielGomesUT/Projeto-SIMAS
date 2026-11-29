@@ -20,6 +20,7 @@ namespace Castelos_e_ruinas{
                 Jogador();
                 ~Jogador();
                 void inicializa();
+                void inicializa(std::ifstream& buffer);
                 void recuperaAtributos();
                 void colisao(Inimigo* pIn,sf::Vector2f ds);
                 void setPodePular(bool b);

@@ -25,6 +25,11 @@ namespace Castelos_e_ruinas {
             Cavaleiro::~Cavaleiro() {
             }
 
+            void Cavaleiro::inicializa(std::ifstream& buffer){
+                Inimigo::inicializa(buffer);
+                buffer >> raioDash >> folego;
+            }
+
             void Cavaleiro::executar() {
                 if(coolDown > 0)
                     coolDown--; 
@@ -63,7 +68,10 @@ namespace Castelos_e_ruinas {
             }
 
             void Cavaleiro::salvar() {
-
+                Personagem::salvarDataBuffer();
+                if(buffer != nullptr){
+                    *buffer << raioDash << " " << folego << " " << "\n";
+                }
             }
         }
     }

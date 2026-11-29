@@ -8,7 +8,7 @@ namespace Castelos_e_ruinas{
     namespace Menus{
 
         MenuJogador::MenuJogador():
-        Menu(sf::Vector2f(0.0f,0.0f),sf::Vector2f(LARGURA_TELA,ALTURA_TELA),IDs::ID::menuJogador){
+        Menu(sf::Vector2f(0.0f,0.0f),sf::Vector2f(LARGURA_TELA,ALTURA_TELA),IDs::ID::menuJogador),ID_Fase(){
             criarFundo();
             criarBotoes();
         }
@@ -42,6 +42,10 @@ namespace Castelos_e_ruinas{
             }
         }
 
+        void MenuJogador::setIDFase(IDs::ID ID){
+            ID_Fase = ID;
+        }
+
         void MenuJogador::selecionar() {
             if (listaBotao.empty()) return;
 
@@ -52,11 +56,11 @@ namespace Castelos_e_ruinas{
             switch (indice) {
                 case 0:
                     pGEstados->setSolo(true);
-                    pGEstados->adicionarEstado(pGEstados->getNFase());
+                    pGEstados->adicionarEstado(ID_Fase);
                     break;
                 case 1:
                     pGEstados->setSolo(false);
-                    pGEstados->adicionarEstado(pGEstados->getNFase());
+                    pGEstados->adicionarEstado(ID_Fase);
                     break;
                 case 2:
                     pGEstados->removerEstado();

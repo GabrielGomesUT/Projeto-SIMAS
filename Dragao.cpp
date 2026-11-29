@@ -31,7 +31,12 @@ namespace Castelos_e_ruinas {
                 pProjetil = NULL;
             }
 
-            void Dragao::setProjetil(Projetil* pProj) {
+            void Dragao::inicializa(std::ifstream& buffer){
+                Inimigo::inicializa(buffer);
+                buffer >> tempo_disparo;
+            }
+
+            /*void Dragao::setProjetil(Projetil* pProj) {
               if (pProj != NULL) {
                     pProjetil = pProj;
                 }
@@ -60,7 +65,7 @@ namespace Castelos_e_ruinas {
                 mover();
                 if(coolDown > 0)
                     coolDown--;
-                tempo_disparo++;
+                //tempo_disparo += dt;
                 if (tempo_disparo >= INTERVALO_DISPARO) {
                     atirar();
                     tempo_disparo = 0;
@@ -90,8 +95,11 @@ namespace Castelos_e_ruinas {
             }
 
             void Dragao::salvar() {
+                Personagem::salvarDataBuffer();
+                if(buffer != nullptr){
+                    *buffer << tempo_disparo << "\n";
+                }
             }
-
         }
     }
 }

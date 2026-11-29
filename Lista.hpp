@@ -2,6 +2,8 @@
 #include <iostream>
 using namespace std;
 
+//O desenvolvimento desta classe foi baseado nos slides dados em aula da disciplina de Técnicas de Programação, pelo prof. Dr. Jean Simão, em 2026/2.
+
 namespace Castelos_e_ruinas{
 
     namespace Listas{

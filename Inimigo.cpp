@@ -4,7 +4,8 @@
 namespace Castelos_e_ruinas{
     namespace Entidades{
         namespace Personagens{
-            Inimigo::Inimigo(const sf::Vector2f pos, const sf::Vector2f tam,IDs::ID ID):Personagem(pos,tam,ID),jogador(NULL),moveAleatorio(rand() % 2),tempo_acumulado(0.0){
+            Inimigo::Inimigo(const sf::Vector2f pos, const sf::Vector2f tam,IDs::ID ID):
+            Personagem(pos,tam,ID),jogador(NULL),moveAleatorio(rand() % 2),nivel_maldade(0),tempo_acumulado(0.0){
                 podeAndar = true;
             }
 
@@ -12,8 +13,15 @@ namespace Castelos_e_ruinas{
                 jogador = NULL;
             }
 
-            void Inimigo::salvarDataBuffer(){
+            void Inimigo::inicializa(std::ifstream& buffer){
+                Personagem::inicializa(buffer);
+                buffer >> nivel_maldade >> moveAleatorio >> tempo_acumulado;
+            }
 
+            void Inimigo::salvarDataBuffer(){
+                if(buffer != NULL){
+                    *buffer << moveAleatorio<< " " << nivel_maldade << " " << tempo_acumulado << " ";
+                }
             }
 
             void Inimigo::setJogador(Jogador* pJog){

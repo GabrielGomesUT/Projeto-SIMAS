@@ -9,14 +9,14 @@ namespace Castelos_e_ruinas{
         private:
             const int maxZumbis;
             const int maxLamas;
-        protected:
             void criarInimigos();
             void criarObstaculos();
-            void criarCenario();
             void criarZumbis(sf::Vector2i pos);
             void criarLamas(sf::Vector2i pos);
+            void criarEntidadeEspecifica(const IDs::ID ID, std::ifstream& arquivo);
         public:
             Cidade_Medieval();
+            Cidade_Medieval(const std::string& caminhoArquivo);
             ~Cidade_Medieval();
         };
     }

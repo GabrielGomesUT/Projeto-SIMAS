@@ -22,7 +22,7 @@ namespace Castelos_e_ruinas {
             public:
                 LancaChamas(const sf::Vector2f pos, const sf::Vector2f tam);
                 ~LancaChamas();
-
+                void inicializa(std::ifstream& buffer);
                 void executar();
                 void salvar();
                 void obstaculizar(Personagens::Jogador* p);

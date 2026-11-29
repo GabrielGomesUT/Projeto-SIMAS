@@ -9,14 +9,14 @@ namespace Castelos_e_ruinas{
         private:
             const int maxDragoes;
             const int maxChamas;
-        protected:
             void criarInimigos();
             void criarObstaculos();
-            void criarCenario();
             void criarDragoes(sf::Vector2i pos);
             void criarChamas(sf::Vector2i pos);
+            void criarEntidadeEspecifica(const IDs::ID ID, std::ifstream& arquivo);
         public:
             Castelo();
+            Castelo(const std::string& caminhoArquivo);
             ~Castelo();
         };
     }

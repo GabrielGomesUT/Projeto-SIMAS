@@ -23,9 +23,9 @@ namespace Castelos_e_ruinas{
             void criarPiso(sf::Vector2i pos);
             virtual void criarObstaculos() = 0;
             virtual void criarInimigos() = 0;
-            virtual void criarCenario() = 0;
-            void salvar();
+            void criarCenario();
         public:
+            void salvarJogada();
             Fase(IDs::ID ID);
             virtual ~Fase();
             void desenharEntidades();
@@ -36,6 +36,8 @@ namespace Castelos_e_ruinas{
             void verificaConclusao();
             bool getConclusao();
             virtual void executar();
+            void carregarJogada(const std::string& caminhoArquivo);
+            virtual void criarEntidadeEspecifica(const IDs::ID ID, std::ifstream& arquivo) = 0;
         };
     }
 }

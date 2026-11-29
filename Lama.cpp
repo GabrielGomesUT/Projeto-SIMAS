@@ -15,6 +15,11 @@ namespace Castelos_e_ruinas{
             Lama::~Lama(){
 
             }
+
+            void Lama::inicializa(std::ifstream& buffer){
+                Obstaculo::inicializa(buffer);
+                buffer >> desaceleracao;
+            }
             
             void Lama::executar(){
                 danoso = false;
@@ -31,11 +36,16 @@ namespace Castelos_e_ruinas{
             }
 
             void Lama::salvar(){
-
+                Obstaculo::salvarDataBuffer();
+                if(buffer != nullptr){
+                    *buffer << desaceleracao << "\n";
+                }
             }
 
             void Lama::obstaculizar(Personagens::Jogador* p){
                 if(p != NULL){
+                    if(danoso)
+                        p->operator--();
                     if(p->getVel().x > 0)
                         p->desaceleracao(desaceleracao);
                     else

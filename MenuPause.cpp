@@ -18,10 +18,10 @@ namespace Castelos_e_ruinas{
         void MenuPause::criarBotoes(){
             //float espacamento = 90.0f;
             Botoes::BotaoTexto* continuar = new Botoes::BotaoTexto("Continuar",sf::Vector2f(820.0f, 410.0f),sf::Vector2f(TAM_BOTAO_X,TAM_BOTAO_Y),sf::Color::Yellow);
-            Botoes::BotaoTexto* opcoes = new Botoes::BotaoTexto("Opcoes",sf::Vector2f(820.0f, 520.0f),sf::Vector2f(TAM_BOTAO_X,TAM_BOTAO_Y),sf::Color::Yellow);
+            Botoes::BotaoTexto* salvar = new Botoes::BotaoTexto("Salvar",sf::Vector2f(820.0f, 520.0f),sf::Vector2f(TAM_BOTAO_X,TAM_BOTAO_Y),sf::Color::Yellow);
             Botoes::BotaoTexto* sair = new Botoes::BotaoTexto("Sair",sf::Vector2f(820.0f, 630.0f),sf::Vector2f(TAM_BOTAO_X,TAM_BOTAO_Y),sf::Color::Yellow);
             adicionaBotao(static_cast<Botoes::Botao*>(continuar));
-            adicionaBotao(static_cast<Botoes::Botao*>(opcoes));
+            adicionaBotao(static_cast<Botoes::Botao*>(salvar));
             adicionaBotao(static_cast<Botoes::Botao*>(sair));
             inicializaIterador();
         }
@@ -56,10 +56,11 @@ namespace Castelos_e_ruinas{
                     break;
 
                 case 1:
-                    // pGEstados->adicionarEstado(IDs::ID::menuOpcoes);
+                    pFase->salvarJogada();
                     break;
 
                 case 2:
+
                     pGEstados->removerEstado();
                     pGEstados->removerEstado();
                     pGEstados->removerEstado();

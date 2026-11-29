@@ -2,6 +2,8 @@
 #include "BotaoTexto.hpp"
 #include "GerenciadorEstados.hpp"
 #include "GerenciadorGrafico.hpp"
+#include "MenuJogador.hpp"
+#include "EstadoMenu.hpp"
 
 namespace Castelos_e_ruinas{
 
@@ -56,15 +58,22 @@ namespace Castelos_e_ruinas{
 
             int indice = std::distance(listaBotao.begin(), it);
             switch (indice) {
-                case 0: // Novo Jogo
-                    pGEstados->setNFase(IDs::ID::cidadeMedieval);
-                    pGEstados->adicionarEstado(IDs::ID::menuJogador);
+                case 0:{ // Novo Jogo
+                        pGEstados->adicionarEstado(IDs::ID::menuJogador);
+                        Estados::EstadoMenu* estadoMenu  = dynamic_cast<Estados::EstadoMenu*>(pGEstados->getEstadoAtual());
+                        Menus::MenuJogador* pMenu = dynamic_cast<Menus::MenuJogador*>(estadoMenu->getMenu());
+                        pMenu->setIDFase(IDs::ID::cidadeMedieval);
+                    }
                     break;
-                case 1:
-                    pGEstados->setNFase(IDs::ID::castelo);
-                    pGEstados->adicionarEstado(IDs::ID::menuJogador);
+                case 1:{
+                        pGEstados->adicionarEstado(IDs::ID::menuJogador);
+                        Estados::EstadoMenu* estadoMenu  = dynamic_cast<Estados::EstadoMenu*>(pGEstados->getEstadoAtual());
+                        Menus::MenuJogador* pMenu = dynamic_cast<Menus::MenuJogador*>(estadoMenu->getMenu());
+                        pMenu->setIDFase(IDs::ID::castelo);
+                    }  
                     break;
                 case 2:
+                    pGEstados->adicionarEstado(IDs::ID::menuCarregarSave);
                     break;
                 case 3:
                     pGEstados->adicionarEstado(IDs::ID::menuColocacao);

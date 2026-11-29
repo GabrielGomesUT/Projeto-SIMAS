@@ -19,6 +19,12 @@ namespace Castelos_e_ruinas {
             }
 
             Zumbi::~Zumbi() {
+
+            }
+
+            void Zumbi::inicializa(std::ifstream& buffer){
+                Inimigo::inicializa(buffer);
+                buffer >> faminto;
             }
 
             void Zumbi::executar() {
@@ -44,7 +50,10 @@ namespace Castelos_e_ruinas {
             }
 
             void Zumbi::salvar() {
-                //Implementar junto com o sistema de salvamento
+                Personagem::salvarDataBuffer();
+                if(buffer != nullptr){
+                    *buffer << faminto << "\n";
+                }
             }
 
         }

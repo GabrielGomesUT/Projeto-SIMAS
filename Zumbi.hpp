@@ -17,9 +17,10 @@ namespace Castelos_e_ruinas {
             public:
                 Zumbi(const sf::Vector2f pos, const sf::Vector2f tam);
                 ~Zumbi();
-                void danificar(Jogador* pJog) override;
-                void executar() override;
-                void salvar() override;
+                void inicializa(std::ifstream& buffer);
+                void danificar(Jogador* pJog);
+                void executar();
+                void salvar();
             };
 
         }

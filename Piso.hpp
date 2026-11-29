@@ -16,6 +16,7 @@ namespace Castelos_e_ruinas{
         public:
             Piso(const sf::Vector2f pos, const sf::Vector2f tam);
             ~Piso();
+            void inicializa(std::ifstream& buffer);
             void colisao(Personagens::Personagem* pPer,sf::Vector2f ds);
             void ajudar(Entidades::Personagens::Jogador* pJ);
             void executar();

@@ -12,7 +12,7 @@ namespace Castelos_e_ruinas{
         Gerenciador_Estados* Gerenciador_Estados::pEstado = NULL;
 
         Gerenciador_Estados::Gerenciador_Estados():
-        pilhaEstados(),pJog1(NULL),pJog2(NULL),Fase(),solo(true),transicao(false)
+        pilhaEstados(),pJog1(NULL),pJog2(NULL),solo(true),transicao(false),caminhoArquivo("")
         {
 
         }
@@ -56,11 +56,21 @@ namespace Castelos_e_ruinas{
                         pJog2->inicializa();
                 }
                 if(solo)
-                    pJog2->setAtivo(false);    
-                pEJ->setJogadores(pJog1,pJog2);
+                    pJog2->setAtivo(false); 
+                if(caminhoArquivo == ""){   
+                    pEJ->criarFase();
+                    pEJ->setJogadores(pJog1,pJog2);
+                }
+                else{
+                    pEJ->criarFase(caminhoArquivo);
+                    pEJ->setJogadores(pJog1,pJog2);
+                    pEJ->getFase()->carregarJogada(caminhoArquivo);
+                }
+                pEJ->getFase()->conectaEntidadesGC();
+                caminhoArquivo = "";
                 pilhaEstados.push(static_cast<Estados::Estado*>(pEJ));
             }
-            else if((ID == IDs::ID::menuPrincipal) || (ID == IDs::ID::menuPause) || (ID == IDs::ID::menuFim) || (ID == IDs::ID::menuJogador) || (ID == IDs::ID::menuColocacao)){
+            else if((ID == IDs::ID::menuPrincipal) || (ID == IDs::ID::menuPause) || (ID == IDs::ID::menuFim) || (ID == IDs::ID::menuJogador) || (ID == IDs::ID::menuColocacao) || (ID == IDs::ID::menuCarregarSave)){
                 Estados::EstadoMenu* pEM = new Estados::EstadoMenu(ID);
                 pilhaEstados.push(static_cast<Estados::Estado*>(pEM));
             }
@@ -72,16 +82,12 @@ namespace Castelos_e_ruinas{
             solo = Solo;
         }
 
-        void Gerenciador_Estados::setNFase(IDs::ID nFase){
-            Fase = nFase;
+        void Gerenciador_Estados::setCaminhoArquivo(const std::string& caminhoArq){
+            caminhoArquivo = caminhoArq;
         }
 
         void Gerenciador_Estados::setTransicao(bool Transicao){
             transicao = Transicao;
-        }
-
-        IDs::ID Gerenciador_Estados::getNFase(){
-            return Fase;
         }
 
         void Gerenciador_Estados::setJogadores(Entidades::Personagens::Jogador* pJ1,Entidades::Personagens::Jogador* pJ2){

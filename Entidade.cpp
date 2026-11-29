@@ -2,6 +2,9 @@
 
 namespace Castelos_e_ruinas{
     namespace Entidades{
+
+        std::ostream* Entidade::buffer = NULL;
+
         Entidade::Entidade(const sf::Vector2f pos,const sf::Vector2f tam,IDs::ID ID):
         Ente(pos,tam,ID),x(pos.x),y(pos.y),ativo(true),vel(sf::Vector2f(0.0f,0.0f)),coolDown(0)
         {
@@ -12,8 +15,22 @@ namespace Castelos_e_ruinas{
 
         }
 
-        sf::Vector2f Entidade::getPos() const{
-            //return sf::Vector2f(x,y);    
+        void Entidade::inicializa(std::ifstream& buffer){
+            buffer >> x >> y >> vel.x >> vel.y >> ativo >> coolDown;
+            setPos(sf::Vector2f(x, y));
+        }
+
+        void Entidade::salvarDataBuffer(){
+            if(buffer != NULL){
+                *buffer << static_cast<int>(id) << " " << x << " " << y << " " << ativo << " " << vel.x << " " << vel.y << " " << coolDown << " ";
+            }
+        }
+
+        void Entidade::setBuffer(std::ostream* pBuffer){
+            buffer  = pBuffer;
+        }
+
+        sf::Vector2f Entidade::getPos() const{   
             return corpo.getPosition();
         }
 

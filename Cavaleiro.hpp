@@ -4,7 +4,6 @@
 #define VIDA_CAVALEIRO 3
 #define NIVEL_MALDADE_CAVALEIRO 1 
 #define VELOCIDADE_CAVALEIRO_X 0.7f
-//Talvez ainda tenha que arrumar os valores abaixo
 #define VELOCIDADE_DASH_CAVALEIRO 1.2f
 #define RAIO_DASH_CAVALEIRO 180.0f
 
@@ -20,11 +19,11 @@ namespace Castelos_e_ruinas {
             public:
                 Cavaleiro(sf::Vector2f pos, sf::Vector2f tam);
                 ~Cavaleiro();
+                void inicializa(std::ifstream& buffer);
                 void danificar(Jogador* pJog);
                 void executar();
                 void salvar();
             };
-
         }
     }
 }
