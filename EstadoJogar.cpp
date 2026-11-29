@@ -7,11 +7,8 @@ namespace Castelos_e_ruinas{
     namespace Estados{
 
         EstadoJogar::EstadoJogar(IDs::ID ID):
-        Estado(ID),pFase(NULL){
-            if(ID == IDs::ID::cidadeMedieval)
-                criarCidadeMedieval();
-            else if (ID == IDs::ID::castelo)
-                criarCastelo();
+        Estado(ID),pFase(NULL),ID_Fase(ID){
+
         }
 
         EstadoJogar::~EstadoJogar(){
@@ -21,23 +18,38 @@ namespace Castelos_e_ruinas{
             }
         }
 
-        void EstadoJogar::criarCidadeMedieval(){
-            if(pFase != NULL){
-                delete pFase;
+        void EstadoJogar::criarFase(){
+            if(ID_Fase == IDs::ID::cidadeMedieval){
+                if(pFase != NULL){
+                    delete pFase;
+                }
+                pFase = new Fases::Cidade_Medieval();
             }
-            pFase = new Fases::Cidade_Medieval();
+            else if (ID_Fase == IDs::ID::castelo){
+                if(pFase != NULL){
+                    delete pFase;
+                }
+                pFase = new Fases::Castelo();
+            }
         }
 
-        void EstadoJogar::criarCastelo(){
-            if(pFase != NULL){
-                delete pFase;
+        void EstadoJogar::criarFase(const std::string& caminhoArquivo){
+            if(ID_Fase == IDs::ID::cidadeMedieval){
+                if(pFase != NULL){
+                    delete pFase;
+                }
+                pFase = new Fases::Cidade_Medieval(caminhoArquivo);
             }
-            pFase = new Fases::Castelo();
+            else if (ID_Fase == IDs::ID::castelo){
+                if(pFase != NULL){
+                    delete pFase;
+                }
+                pFase = new Fases::Castelo(caminhoArquivo);
+            }
         }
 
         void EstadoJogar::setJogadores(Entidades::Personagens::Jogador* pJ,Entidades::Personagens::Jogador* pJ2){
             pFase->incluirJogador(pJ,pJ2);
-            pFase->conectaEntidadesGC();
         }
 
         Entidades::Personagens::Jogador* EstadoJogar::getJogador1(){

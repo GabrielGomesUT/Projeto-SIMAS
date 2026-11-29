@@ -22,7 +22,7 @@ namespace Castelos_e_ruinas {
             public:
                 Dragao(const sf::Vector2f pos, const sf::Vector2f tam, Jogador* pJog = NULL);
                 ~Dragao();
-
+                void inicializa(std::ifstream& buffer);
                 //void setProjetil(Projetil* pProj);
 
                 void mover();

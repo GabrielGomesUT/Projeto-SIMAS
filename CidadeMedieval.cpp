@@ -8,10 +8,30 @@ namespace Castelos_e_ruinas{
 
     namespace Fases{
 
-        Cidade_Medieval::Cidade_Medieval():Fase(IDs::ID::cidadeMedieval),maxZumbis(5),maxLamas(5){
-            criarCenario();
-            criarInimigos();
-            criarObstaculos();
+        Cidade_Medieval::Cidade_Medieval():
+        Fase(IDs::ID::cidadeMedieval),maxZumbis(5),maxLamas(5){
+            sf::Texture* tex = carregarText("../assets/cenario1.png");
+            if (tex != nullptr) {
+                corpo.setTexture(tex);
+                float proporcaoJanela = LARGURA_TELA/ ALTURA_TELA;
+                int alturaTex = tex->getSize().y;
+                int larguraProporcional = static_cast<int>(alturaTex * proporcaoJanela);
+                corpo.setTextureRect(sf::IntRect(0, 0, larguraProporcional, alturaTex));
+            }
+            criarCenario(); 
+        }
+
+        Cidade_Medieval::Cidade_Medieval(const std::string& caminhoArquivo):
+        Fase(IDs::ID::cidadeMedieval),maxZumbis(5),maxLamas(5){
+            sf::Texture* tex = carregarText("../assets/cenario1.png");
+            if (tex != nullptr) {
+                corpo.setTexture(tex);
+                float proporcaoJanela = LARGURA_TELA/ ALTURA_TELA;
+                int alturaTex = tex->getSize().y;
+                int larguraProporcional = static_cast<int>(alturaTex * proporcaoJanela);
+                corpo.setTextureRect(sf::IntRect(0, 0, larguraProporcional, alturaTex));
+            }
+ 
         }
 
         Cidade_Medieval::~Cidade_Medieval(){
@@ -92,16 +112,18 @@ namespace Castelos_e_ruinas{
             lista_entes.incluirEntidades(static_cast<Entidades::Entidade*>(pLama));
         }  
 
-        void Cidade_Medieval::criarCenario(){
-            sf::Texture* tex = carregarText("../assets/cenario1.png");
-            if (tex != nullptr) {
-                corpo.setTexture(tex);
-                float proporcaoJanela = LARGURA_TELA/ ALTURA_TELA;
-                int alturaTex = tex->getSize().y;
-                int larguraProporcional = static_cast<int>(alturaTex * proporcaoJanela);
-                corpo.setTextureRect(sf::IntRect(0, 0, larguraProporcional, alturaTex));
+        void Cidade_Medieval::criarEntidadeEspecifica(const IDs::ID ID, std::ifstream& arquivo){
+
+            if (ID == IDs::ID::zumbi) {
+                Entidades::Personagens::Zumbi* pZum = new Entidades::Personagens::Zumbi(sf::Vector2f(0.0f, 0.0f), sf::Vector2f(50.0f, 70.0f));
+                pZum->inicializa(arquivo);
+                lista_entes.incluirEntidades(static_cast<Entidades::Entidade*>(pZum));
+            }
+            else if (ID == IDs::ID::lama) {
+                Entidades::Obstaculos::Lama* pLama = new Entidades::Obstaculos::Lama(sf::Vector2f(0.0f, 0.0f), sf::Vector2f(2 * TAM_TILE, TAM_TILE));
+                pLama->inicializa(arquivo);
+                lista_entes.incluirEntidades(static_cast<Entidades::Entidade*>(pLama));
             }
         }
-
     }
 }

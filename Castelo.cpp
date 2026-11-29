@@ -8,10 +8,30 @@ namespace Castelos_e_ruinas{
 
     namespace Fases{
 
-        Castelo::Castelo():Fase(IDs::ID::castelo),maxDragoes(4),maxChamas(5){
+        Castelo::Castelo():
+        Fase(IDs::ID::castelo),maxDragoes(4),maxChamas(5){
+            sf::Texture* tex = carregarText("../assets/castelo.png");
+            if (tex != nullptr) {
+                corpo.setTexture(tex);
+                float proporcaoJanela = LARGURA_TELA/ ALTURA_TELA;
+                int alturaTex = tex->getSize().y;
+                int larguraProporcional = static_cast<int>(alturaTex * proporcaoJanela);
+                corpo.setTextureRect(sf::IntRect(0, 0, larguraProporcional, alturaTex));
+            }
             criarCenario();
-            criarInimigos();
-            criarObstaculos();
+        }
+
+        
+        Castelo::Castelo(const std::string& caminhoArquivo):
+        Fase(IDs::ID::castelo),maxDragoes(4),maxChamas(5){
+            sf::Texture* tex = carregarText("../assets/castelo.png");
+            if (tex != nullptr) {
+                corpo.setTexture(tex);
+                float proporcaoJanela = LARGURA_TELA/ ALTURA_TELA;
+                int alturaTex = tex->getSize().y;
+                int larguraProporcional = static_cast<int>(alturaTex * proporcaoJanela);
+                corpo.setTextureRect(sf::IntRect(0, 0, larguraProporcional, alturaTex));
+            }
         }
 
         Castelo::~Castelo(){
@@ -92,14 +112,17 @@ namespace Castelos_e_ruinas{
             lista_entes.incluirEntidades(static_cast<Entidades::Entidade*>(pLC));
         } 
 
-        void Castelo::criarCenario(){
-            sf::Texture* tex = carregarText("../assets/castelo.png");
-            if (tex != nullptr) {
-                corpo.setTexture(tex);
-                float proporcaoJanela = LARGURA_TELA/ ALTURA_TELA;
-                int alturaTex = tex->getSize().y;
-                int larguraProporcional = static_cast<int>(alturaTex * proporcaoJanela);
-                corpo.setTextureRect(sf::IntRect(0, 0, larguraProporcional, alturaTex));
+        void Castelo::criarEntidadeEspecifica(const IDs::ID ID, std::ifstream& arquivo){
+
+            if (ID == IDs::ID::dragao) {
+                Entidades::Personagens::Dragao* pDrag = new Entidades::Personagens::Dragao(sf::Vector2f(0.0f, 0.0f), sf::Vector2f(50.0f, 70.0f));
+                pDrag->inicializa(arquivo);
+                lista_entes.incluirEntidades(static_cast<Entidades::Entidade*>(pDrag));
+            }
+            else if (ID == IDs::ID::lancaChamas) {
+                Entidades::Obstaculos::LancaChamas* pLC = new Entidades::Obstaculos::LancaChamas(sf::Vector2f(0.0f, 0.0f), sf::Vector2f(2 * TAM_TILE, TAM_TILE));
+                pLC->inicializa(arquivo);
+                lista_entes.incluirEntidades(static_cast<Entidades::Entidade*>(pLC));
             }
         }
     }

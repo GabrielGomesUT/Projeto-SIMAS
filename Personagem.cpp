@@ -15,6 +15,20 @@ namespace Castelos_e_ruinas{
 
             }
 
+            void Personagem::inicializa(std::ifstream& buffer){
+                Entidade::inicializa(buffer);
+                buffer >> num_vidas >> vida_max >> podeAndar >> paraEsquerda;
+                atualizaBarraVida();
+            }
+
+
+            void Personagem::salvarDataBuffer(){
+                Entidade::salvarDataBuffer();
+                if(buffer != NULL){
+                    *buffer << num_vidas << " " << vida_max << " " << podeAndar << " " << paraEsquerda << " ";
+                }
+            }
+
             void Personagem::parar(){
                 podeAndar = false;
             }

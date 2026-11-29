@@ -17,13 +17,14 @@ namespace Castelos_e_ruinas{
                 float tempo_acumulado;
             public:
                 Inimigo(const sf::Vector2f pos, const sf::Vector2f tam,IDs::ID ID);
-                virtual ~Inimigo(); //Eduardo: virtual, pois outras classes lidam com Inimigo
+                virtual ~Inimigo();
+                void inicializa(std::ifstream& buffer);
                 void salvarDataBuffer();
                 void setJogador(Jogador* pJog);
                 void persegueJogador(sf::Vector2f posJog,sf::Vector2f posInim); // codigo adaptado dos videos do monitor Giovane Limas Salvi
-                virtual void executar() = 0; //Eduardo
-                virtual void danificar(Jogador* pJog) = 0; //Eduardo
-                virtual void salvar() = 0; //Eduardo
+                virtual void executar() = 0;
+                virtual void danificar(Jogador* pJog) = 0;
+                virtual void salvar() = 0; 
                 virtual void mover();
                 void moverAleatorio(); // codigo adaptado dos videos do monitor Giovane Limas Salvi
             };

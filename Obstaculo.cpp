@@ -15,8 +15,16 @@ namespace Castelos_e_ruinas{
 
             }
 
-            void Obstaculo::salvarDataBuffer(){
+            void Obstaculo::inicializa(std::ifstream& buffer){
+                Entidade::inicializa(buffer);
+                buffer >> danoso;
+            }
 
+            void Obstaculo::salvarDataBuffer(){
+                Entidade::salvarDataBuffer();
+                if(buffer != nullptr){
+                    *buffer << danoso << " ";
+                }
             }
 
 

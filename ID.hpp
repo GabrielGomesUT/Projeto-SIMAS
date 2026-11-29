@@ -23,6 +23,7 @@ namespace Castelos_e_ruinas{
             menuFim,    //15
             menuJogador,    //16
             menuColocacao,  //17
+            menuCarregarSave,   //18
         };
     }
 }

@@ -19,6 +19,7 @@ namespace Castelos_e_ruinas{
             public:
                 Obstaculo(const sf::Vector2f pos, const sf::Vector2f tam,IDs::ID ID);
                 ~Obstaculo();
+                void inicializa(std::ifstream& buffer);
                 void salvarDataBuffer();
                 virtual void executar() = 0;
                 virtual void salvar() = 0;

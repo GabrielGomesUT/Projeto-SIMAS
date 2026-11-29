@@ -15,6 +15,7 @@ namespace Castelos_e_ruinas{
             public:
                 Lama(const sf::Vector2f pos, const sf::Vector2f tam);
                 ~Lama();
+                void inicializa(std::ifstream& buffer);
                 void executar();
                 void salvar();
                 void obstaculizar(Personagens::Jogador* p);

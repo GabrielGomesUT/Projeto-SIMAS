@@ -15,6 +15,11 @@ namespace Castelos_e_ruinas{
 
             }
 
+            void Plataforma::inicializa(std::ifstream& buffer){
+                Obstaculo::inicializa(buffer);
+                buffer >> altura;
+            }
+
             void Plataforma::executar(){
                 if(coolDown < 0){
                     float aleatorio = rand() % 30000;
@@ -29,7 +34,10 @@ namespace Castelos_e_ruinas{
             }
 
             void Plataforma::salvar(){
-
+                Obstaculo::salvarDataBuffer();
+                if(buffer != nullptr){
+                    *buffer << altura << "\n";
+                }
             }
 
             void Plataforma::obstaculizar(Personagens::Jogador* p){

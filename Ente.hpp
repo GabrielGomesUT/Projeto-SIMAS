@@ -17,7 +17,6 @@ namespace Castelos_e_ruinas{
         static Gerenciadores::Gerenciador_Grafico* pGG;
         sf::RectangleShape corpo;
         sf::Clock relogio;
-        static float dt;
     public:
         Ente(const sf::Vector2f pos,const sf::Vector2f tam,IDs::ID ID);
         virtual ~Ente();

@@ -17,6 +17,11 @@ namespace Castelos_e_ruinas{
 
         }
 
+        void Piso::inicializa(std::ifstream& buffer){
+            Entidade::inicializa(buffer);
+            buffer >> ajuda;
+        }
+
         void Piso::colisao(Personagens::Personagem* pPer,sf::Vector2f ds){
             if(pPer != NULL){
                 float invasaoX = fabs(ds.x);
@@ -58,7 +63,10 @@ namespace Castelos_e_ruinas{
         }
 
         void Piso::salvar(){
-
+            Entidade::salvarDataBuffer();
+            if(buffer != nullptr){
+                *buffer << ajuda << "\n";
+            }
         }
     }
 }

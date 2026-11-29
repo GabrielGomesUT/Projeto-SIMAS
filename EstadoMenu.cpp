@@ -5,6 +5,7 @@
 #include "MenuFim.hpp"
 #include "MenuJogador.hpp"
 #include "MenuColocacao.hpp"
+#include "MenuCarregarSave.hpp"
 
 namespace Castelos_e_ruinas {
 
@@ -76,6 +77,14 @@ namespace Castelos_e_ruinas {
                     pMenu = NULL;
                 }
                 pMenu = new Menus::MenuColocacao(); 
+            }
+
+            else if (this->getID() == IDs::ID::menuCarregarSave){
+                if(pMenu != NULL){
+                    delete pMenu;
+                    pMenu = NULL;
+                }
+                pMenu = new Menus::MenuCarregarSave(); 
             }
         }
 

@@ -1,6 +1,8 @@
 #pragma once
 #include "Ente.hpp"
 #include <ostream>
+#include <string>
+#include <fstream>
 #define GRAVIDADE 0.25f
 
 namespace Castelos_e_ruinas{
@@ -12,11 +14,13 @@ namespace Castelos_e_ruinas{
             bool ativo;
             int coolDown;
             sf::Vector2f vel;
-            //ostream buffer;
+            static std::ostream* buffer;
             void salvarDataBuffer();
         public:
             Entidade(const sf::Vector2f pos,const sf::Vector2f tam,IDs::ID ID);
             virtual ~Entidade();
+            static void setBuffer(std::ostream* pBuffer);
+            void inicializa(std::ifstream& buffer);
             sf::Vector2f getPos() const;
             void setPos(sf::Vector2f Pos);
             sf::Vector2f getTam() const;

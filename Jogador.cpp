@@ -21,7 +21,6 @@ namespace Castelos_e_ruinas{
             sf::Texture* text = carregarText("../assets/jogador.png");
                corpo.setTexture(text);
                inicializa();
-               inicializa();
                inicializaBarraVida();
             }
             
@@ -38,6 +37,11 @@ namespace Castelos_e_ruinas{
                 podePular = false;
                 lentidao = false;
                 podeAndar =false;
+            }
+
+            void Jogador::inicializa(std::ifstream& buffer){
+                Personagem::inicializa(buffer);
+                buffer >> pontos >> podePular >> vel_lentidao >> lentidao;
             }
 
             void Jogador::recuperaAtributos(){
@@ -117,7 +121,10 @@ namespace Castelos_e_ruinas{
                 gravidade();
             }
             void Jogador::salvar(){
-
+                Personagem::salvarDataBuffer();
+                if(buffer != nullptr){
+                    *buffer << pontos << " " << podePular << " " << vel_lentidao << " " << lentidao << "\n";
+                }
             }
             void Jogador::executar(){
                 mover();

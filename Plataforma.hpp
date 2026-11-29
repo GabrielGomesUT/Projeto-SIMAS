@@ -14,6 +14,7 @@ namespace Castelos_e_ruinas{
             public:
                 Plataforma(const sf::Vector2f pos, const sf::Vector2f tam);
                 ~Plataforma();
+                void inicializa(std::ifstream& buffer);
                 void executar();
                 void salvar();
                 void obstaculizar(Personagens::Jogador* p);              

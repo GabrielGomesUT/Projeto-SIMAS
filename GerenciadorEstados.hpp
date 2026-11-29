@@ -1,5 +1,6 @@
 #pragma once
 #include <stack>
+#include <string>
 #include "ID.hpp"
 
 namespace Castelos_e_ruinas{
@@ -25,7 +26,7 @@ namespace Castelos_e_ruinas{
             static Gerenciador_Estados* pEstado;
             Entidades::Personagens::Jogador* pJog1;
             Entidades::Personagens::Jogador* pJog2;
-            IDs::ID Fase;
+            std::string caminhoArquivo;
             bool solo;
             bool transicao;
             Gerenciador_Estados(); // Padrao Singleton para garantir unicidade do gerenciador de eventos
@@ -34,9 +35,8 @@ namespace Castelos_e_ruinas{
             static Gerenciador_Estados* getGerenciadorEstados();
             void adicionarEstado(const IDs::ID ID);
             void setSolo(bool Solo);
-            void setNFase(IDs::ID NFase);
+            void setCaminhoArquivo(const std::string& caminhoArq);
             void setTransicao(bool Transicao);
-            IDs::ID getNFase();
             void setJogadores(Entidades::Personagens::Jogador* pJ1,Entidades::Personagens::Jogador* pJ2);
             Entidades::Personagens::Jogador* getJogador1();
             Entidades::Personagens::Jogador* getJogador2();

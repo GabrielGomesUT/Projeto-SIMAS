@@ -11,8 +11,6 @@ namespace Castelos_e_ruinas{
         corpo.setPosition(pos);
     }
 
-    float Ente::dt(0.0f);
-
     Ente::~Ente(){
 
     }
