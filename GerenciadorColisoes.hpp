@@ -45,9 +45,7 @@ namespace Castelos_e_ruinas{
             //void conectaInimigos(std::vector<Entidades::Personagens::Inimigo*>* pLI) { pListaInimigos = pLI; }
             //void conectaObstaculos(std::vector<Entidades::Obstaculo*>* pLO) { pListaObstaculos = pLO; }
 
-            void executar();
-            //Funcionalidade: Executa a verificação de colisões entre as entidades conectadas
-            
+            void executar();            
         };
     }
 }

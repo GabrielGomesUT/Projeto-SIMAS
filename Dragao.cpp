@@ -3,10 +3,6 @@
 #include "Jogador.hpp"
 #include <cmath>
 
-
-
-//To pensando em usar "força" como uma resistencia do dragão, que o cavaleiro da menos dano dele
-
 namespace Castelos_e_ruinas {
     namespace Entidades {
         namespace Personagens {
