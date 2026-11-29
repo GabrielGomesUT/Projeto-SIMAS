@@ -58,5 +58,6 @@ add_executable(MeuJogoFinal
     MenuFim.cpp
     MenuJogador.cpp
     MenuColocacao.cpp
+    Projetil.cpp
 )
 target_link_libraries(MeuJogoFinal PRIVATE sfml-graphics sfml-window sfml-system)

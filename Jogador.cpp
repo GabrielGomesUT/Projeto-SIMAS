@@ -116,6 +116,7 @@ namespace Castelos_e_ruinas{
                     atualizaPosicao();
                 gravidade();
             }
+            
             void Jogador::salvar(){
 
             }
