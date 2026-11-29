@@ -3,6 +3,7 @@
 #include "Dragao.hpp"
 #include "Jogador.hpp"
 #include "LancaChamas.hpp"
+#include "BolaDeFogo.hpp"
 
 namespace Castelos_e_ruinas{
 
@@ -104,7 +105,11 @@ namespace Castelos_e_ruinas{
 
         void Castelo::criarDragoes(sf::Vector2i pos){
             Entidades::Personagens::Dragao* pDrag = new Entidades::Personagens::Dragao(sf::Vector2f(pos.x * TAM_TILE, pos.y * TAM_TILE), sf::Vector2f(120.0f, 100.0f));
+            Entidades::BolaDeFogo* pProj = new Entidades::BolaDeFogo(sf::Vector2f(0.0f, 0.0f),sf::Vector2f(TAM_TILE * 0.5f, TAM_TILE * 0.5f)
+            );
+            pDrag->setProjetil(pProj);
             lista_entes.incluirEntidades(static_cast<Entidades::Entidade*>(pDrag));
+            lista_entes.incluirEntidades(static_cast<Entidades::Entidade*>(pProj));
         }
 
         void Castelo::criarChamas(sf::Vector2i pos){
@@ -113,14 +118,25 @@ namespace Castelos_e_ruinas{
         } 
 
         void Castelo::criarEntidadeEspecifica(const IDs::ID ID, std::ifstream& arquivo){
+            static Entidades::Personagens::Dragao* ultimoDragao = NULL;
 
             if (ID == IDs::ID::dragao) {
-                Entidades::Personagens::Dragao* pDrag = new Entidades::Personagens::Dragao(sf::Vector2f(0.0f, 0.0f), sf::Vector2f(50.0f, 70.0f));
+                Entidades::Personagens::Dragao* pDrag = new Entidades::Personagens::Dragao(sf::Vector2f(0.0f, 0.0f), sf::Vector2f(120.0f, 100.0f));
                 pDrag->inicializa(arquivo);
                 lista_entes.incluirEntidades(static_cast<Entidades::Entidade*>(pDrag));
+                ultimoDragao = pDrag;
+            }
+            else if (ID == IDs::ID::BolaDeFogo) {
+                Entidades::BolaDeFogo* pProj = new Entidades::BolaDeFogo(sf::Vector2f(0.0f, 0.0f), sf::Vector2f(TAM_TILE * 0.5f, TAM_TILE * 0.5f));
+                pProj->inicializa(arquivo);
+                if (ultimoDragao != NULL) {
+                    ultimoDragao->setProjetil(pProj);
+                    ultimoDragao = NULL;
+                }
+                lista_entes.incluirEntidades(static_cast<Entidades::Entidade*>(pProj));
             }
             else if (ID == IDs::ID::lancaChamas) {
-                Entidades::Obstaculos::LancaChamas* pLC = new Entidades::Obstaculos::LancaChamas(sf::Vector2f(0.0f, 0.0f), sf::Vector2f(2 * TAM_TILE, TAM_TILE));
+                Entidades::Obstaculos::LancaChamas* pLC = new Entidades::Obstaculos::LancaChamas(sf::Vector2f(0.0f, 0.0f), sf::Vector2f(2.0f * TAM_TILE, TAM_TILE));
                 pLC->inicializa(arquivo);
                 lista_entes.incluirEntidades(static_cast<Entidades::Entidade*>(pLC));
             }

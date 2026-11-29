@@ -72,7 +72,7 @@ namespace Castelos_e_ruinas{
             if (pGEstados == NULL) 
                 return;
             pGEstados->setCaminhoArquivo("../arquivo/save.txt");
-            pGEstados->adicionarEstado(static_cast<IDs::ID>(idFase));
+            pGEstados->trocarEstado(static_cast<IDs::ID>(idFase));
         }
 
         void MenuCarregarSave::apagarSave() {

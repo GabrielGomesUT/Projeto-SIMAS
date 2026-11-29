@@ -2,6 +2,7 @@
 #include "BotaoTexto.hpp"
 #include "GerenciadorEstados.hpp"
 #include "GerenciadorGrafico.hpp"
+#include <map>
 
 namespace Castelos_e_ruinas{
 
@@ -51,14 +52,28 @@ namespace Castelos_e_ruinas{
         void MenuColocacao::criarColocacao(){
             arquivo.open("../arquivo/colocacao.txt");
             if(arquivo.is_open()){
+                std::multimap<int, std::string> ordenados;
                 std::string linha;
-                const int qnt = 5;
-                int i = 0;
-                while(std::getline(arquivo,linha) && i < 5){
-                    criarTexto(linha);
-                    i++;
+
+                while(std::getline(arquivo, linha)){ // <-- Faltava este loop para ler cada linha
+                    while(!linha.empty() && (linha.back() == ' ' || linha.back() == '\r')){
+                        linha.pop_back();
+                    }
+
+                    std::size_t ultimoEspaco = linha.rfind(' ');
+                    if(ultimoEspaco != std::string::npos){
+                        std::string nome = linha.substr(0, ultimoEspaco);
+                        int pontos = std::stoi(linha.substr(ultimoEspaco + 1));
+                        ordenados.insert({pontos, nome});
+                    }
                 }
                 arquivo.close();
+
+                int i = 0;
+                for(auto it = ordenados.rbegin(); it != ordenados.rend() && i < 5; ++it){
+                    criarTexto(std::to_string(i + 1) + ". " + it->second + " - " + std::to_string(it->first));
+                    i++;
+                }
             }
         }
 

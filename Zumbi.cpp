@@ -50,7 +50,7 @@ namespace Castelos_e_ruinas {
             }
 
             void Zumbi::salvar() {
-                Personagem::salvarDataBuffer();
+                Inimigo::salvarDataBuffer();
                 if(buffer != nullptr){
                     *buffer << faminto << "\n";
                 }

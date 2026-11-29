@@ -7,9 +7,7 @@ namespace Castelos_e_ruinas {
         namespace Personagens {
 
             Cavaleiro::Cavaleiro(const sf::Vector2f pos, const sf::Vector2f tam):
-                Inimigo(pos,tam,IDs::ID::cavaleiro),
-                raioDash(RAIO_DASH_CAVALEIRO),
-                folego(1)
+                Inimigo(pos,tam,IDs::ID::cavaleiro),raioDash(RAIO_DASH_CAVALEIRO),tempoDash(0)
             {
                 sf::Texture* text = carregarText("../assets/cavaleiro.png");
                 if(text != NULL)
@@ -27,33 +25,32 @@ namespace Castelos_e_ruinas {
 
             void Cavaleiro::inicializa(std::ifstream& buffer){
                 Inimigo::inicializa(buffer);
-                buffer >> raioDash >> folego;
+                buffer >> raioDash >> tempoDash;
             }
 
             void Cavaleiro::executar() {
-                if(coolDown > 0)
-                    coolDown--; 
+                if (coolDown > 0)
+                    coolDown--;
 
                 if (jogador != NULL) {
-                sf::Vector2f posJogador = jogador->getPos();
-                sf::Vector2f posCavaleiro = getPos();
+                    if (tempoDash > 0) {
+                        setVelX(VELOCIDADE_DASH_CAVALEIRO);
+                        tempoDash--;
+                    } else {
+                        setVelX(VELOCIDADE_CAVALEIRO_X);
 
-                float distX = std::fabs(posJogador.x - posCavaleiro.x);
-                float distY = std::fabs(posJogador.y - posCavaleiro.y);
+                        sf::Vector2f posJogador = jogador->getPos();
+                        sf::Vector2f posCavaleiro = getPos();
 
-                if (distX <= raioDash && distY <= raioDash && folego == 1) {
-                    //Impulso do dash e consome o fôlego para não repetir
-                    setVelX(VELOCIDADE_DASH_CAVALEIRO);
-                    folego = 2;
-                }
-                else if (folego >= 2) {
-                    folego++;
-                if (folego > 20) { //Pra fazer o dash durar alguns frames, depois para sozinho
-                        setVelX(VELOCIDADE_CAVALEIRO_X);                            
-                        folego = 0; //Esgota e não recupera
+                        float distX = std::fabs(posJogador.x - posCavaleiro.x);
+                        float distY = std::fabs(posJogador.y - posCavaleiro.y);
+
+                        if (distX <= raioDash && distY <= raioDash && (rand() % 1000 == 0)) {
+                            tempoDash = 25;
+                            setVelX(VELOCIDADE_DASH_CAVALEIRO);
                         }
                     }
-                }                
+                }
                 mover();
                 atualizaBarraVida();
             }
@@ -68,9 +65,9 @@ namespace Castelos_e_ruinas {
             }
 
             void Cavaleiro::salvar() {
-                Personagem::salvarDataBuffer();
+                Inimigo::salvarDataBuffer();
                 if(buffer != nullptr){
-                    *buffer << raioDash << " " << folego << " " << "\n";
+                    *buffer << raioDash << " " << tempoDash << "\n";
                 }
             }
         }

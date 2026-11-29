@@ -14,9 +14,7 @@ namespace Castelos_e_ruinas {
                 contadorDano(TEMPO_DANO_CHAMAS)
             {
                 sf::Texture* text = carregarText("../assets/lancaChamas.png");
-                //text->setRepeated(true);
                 corpo.setTexture(text);
-                //corpo.setTextureRect(sf::IntRect(0, 0, static_cast<int>(tam.x), text->getSize().y));
                 danoso = true;
                 aleatorioChamas = 0;
             }
@@ -33,7 +31,6 @@ namespace Castelos_e_ruinas {
                 gravidade();
                 antigravidade();
                 aleatorioChamas = rand() % 10;
-
                 if (contadorDano < tempoDano) {
                     contadorDano++;
                 }
@@ -42,25 +39,21 @@ namespace Castelos_e_ruinas {
             void LancaChamas::salvar() {
                 Obstaculo::salvarDataBuffer();
                 if(buffer != nullptr){
-                    *buffer << desaceleracao << tempoDano << contadorDano << aleatorioChamas << "\n";
+                    *buffer << desaceleracao << " " << tempoDano << " " << contadorDano << " " << aleatorioChamas << "\n";
                 }
             }
 
             void LancaChamas::obstaculizar(Personagens::Jogador* p) {
                 if (p != NULL) {
-                    //Aplica dano apenas enquanto permanecer sobre o fogo (com um intervalo)
                     if (contadorDano >= tempoDano) {
                         p->operator--();
                         
                         //Chance de causar dano extra
-                        if (aleatorioChamas > 8) {
+                        if (aleatorioChamas < 2) {
                                 p->operator--();
                         }
-
                         contadorDano = 0;
                     }
-                    
-                    //Aplica lentidão enquanto estiver encima
                     p->desaceleracao(desaceleracao);
                 }
             }

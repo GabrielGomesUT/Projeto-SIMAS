@@ -12,11 +12,11 @@ namespace Castelos_e_ruinas{
                 bool paraEsquerda;
                 sf::RectangleShape barraVida;
                 sf::RectangleShape barraFundo;
+                void inicializa(std::ifstream& buffer);
                 
             public:
                 Personagem(const sf::Vector2f pos, const sf::Vector2f tam, IDs::ID ID);
                 virtual ~Personagem();
-                void inicializa(std::ifstream& buffer);
                 void salvarDataBuffer();
                 virtual void executar() = 0;
                 virtual void mover() = 0;

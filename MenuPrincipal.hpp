@@ -7,6 +7,7 @@ namespace Castelos_e_ruinas{
 
         class MenuPrincipal : public Menu{
         private:
+            sf::RectangleShape titulo;
             void criarBotoes();
             void criarFundo();
         public:

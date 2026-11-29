@@ -56,11 +56,11 @@ namespace Castelos_e_ruinas{
             switch (indice) {
                 case 0:
                     pGEstados->setSolo(true);
-                    pGEstados->adicionarEstado(ID_Fase);
+                    pGEstados->trocarEstado(ID_Fase);
                     break;
                 case 1:
                     pGEstados->setSolo(false);
-                    pGEstados->adicionarEstado(ID_Fase);
+                    pGEstados->trocarEstado(ID_Fase);
                     break;
                 case 2:
                     pGEstados->removerEstado();

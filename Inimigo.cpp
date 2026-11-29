@@ -15,12 +15,13 @@ namespace Castelos_e_ruinas{
 
             void Inimigo::inicializa(std::ifstream& buffer){
                 Personagem::inicializa(buffer);
-                buffer >> nivel_maldade >> moveAleatorio >> tempo_acumulado;
+                buffer >> moveAleatorio >> nivel_maldade >> tempo_acumulado;
             }
 
             void Inimigo::salvarDataBuffer(){
+                Personagem::salvarDataBuffer();
                 if(buffer != NULL){
-                    *buffer << moveAleatorio<< " " << nivel_maldade << " " << tempo_acumulado << " ";
+                    *buffer << moveAleatorio<< " " << nivel_maldade << " " << static_cast<int>(tempo_acumulado) << " ";
                 }
             }
 
@@ -36,7 +37,6 @@ namespace Castelos_e_ruinas{
                     andar(false);
                 else    // jogador a esquerda do inimigo
                     andar(true); 
-
             }
 
             void Inimigo::mover(){
