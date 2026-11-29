@@ -3,19 +3,19 @@
 #define VIDA_DRAGAO 7
 #define NIVEL_MALDADE_DRAGAO 10
 #define VELOCIDADE_DRAGAO_X 1.0f
-#define INTERVALO_DISPARO 2.5f
+#define INTERVALO_DISPARO 150
 
 namespace Castelos_e_ruinas {
     namespace Entidades {
 
-        //class Projetil; //Mesma declaração antecipada que usamos para Jogador em Inimigo.hpp
+        class Projetil; 
 
         namespace Personagens {
 
             class Dragao : public Inimigo {
             private:
-                //Projetil* pProjetil; //Projétil do Dragão
-                float tempo_disparo; //Pra controlar o intervalo entre tiros
+                Projetil* pProjetil; 
+                int tempo_disparo; //Pra controlar o intervalo entre tiros
 
                 void atirar();
 

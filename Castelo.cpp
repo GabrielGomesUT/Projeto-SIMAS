@@ -3,6 +3,7 @@
 #include "Dragao.hpp"
 #include "Jogador.hpp"
 #include "LancaChamas.hpp"
+#include "Projetil.hpp"
 
 namespace Castelos_e_ruinas{
 
@@ -103,8 +104,20 @@ namespace Castelos_e_ruinas{
         }
 
         void Castelo::criarDragoes(sf::Vector2i pos){
-            Entidades::Personagens::Dragao* pDrag = new Entidades::Personagens::Dragao(sf::Vector2f(pos.x * TAM_TILE, pos.y * TAM_TILE), sf::Vector2f(120.0f, 100.0f));
+            Entidades::Personagens::Dragao* pDrag = new Entidades::Personagens::Dragao(
+                sf::Vector2f(pos.x * TAM_TILE, pos.y * TAM_TILE),
+                sf::Vector2f(120.0f, 100.0f)
+            );
+
+            Entidades::Projetil* pProj = new Entidades::Projetil(
+                sf::Vector2f(0.0f, 0.0f),
+                sf::Vector2f(TAM_TILE * 0.5f, TAM_TILE * 0.5f)
+            );
+
+            pDrag->setProjetil(pProj);
+
             lista_entes.incluirEntidades(static_cast<Entidades::Entidade*>(pDrag));
+            lista_entes.incluirEntidades(static_cast<Entidades::Entidade*>(pProj));
         }
 
         void Castelo::criarChamas(sf::Vector2i pos){

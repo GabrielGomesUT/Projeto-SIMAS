@@ -1,11 +1,7 @@
 #include "Dragao.hpp"
-//#include "Projetil.hpp" //Falta fazermos
+#include "Projetil.hpp" 
 #include "Jogador.hpp"
 #include <cmath>
-
-
-
-//To pensando em usar "força" como uma resistencia do dragão, que o cavaleiro da menos dano dele
 
 namespace Castelos_e_ruinas {
     namespace Entidades {
@@ -13,7 +9,7 @@ namespace Castelos_e_ruinas {
 
             Dragao::Dragao(const sf::Vector2f pos, const sf::Vector2f tam, Jogador* pJog) :
                 Inimigo(pos, tam,IDs::ID::dragao),
-                //pProjetil(NULL),
+                pProjetil(NULL),
                 tempo_disparo(0.0f)
             {
                 sf::Texture* text = carregarText("../assets/dragao.png");
@@ -32,7 +28,7 @@ namespace Castelos_e_ruinas {
             }
 
             Dragao::~Dragao() {
-                //pProjetil = NULL;
+                pProjetil = NULL;
             }
 
             void Dragao::inicializa(std::ifstream& buffer){
@@ -44,9 +40,8 @@ namespace Castelos_e_ruinas {
               if (pProj != NULL) {
                     pProjetil = pProj;
                 }
-            }*/
+            }
 
-            //Mover prório do dragão, pois ele voa
             void Dragao::mover() {
                 if (jogador != NULL) {
 
@@ -63,8 +58,6 @@ namespace Castelos_e_ruinas {
                     if (podeAndar) {
                         atualizaPosicao();
                     }
-
-                    //Não tem a chamada da gravidade(), assim o Dragão permanece voando na altura inicial
                 }
             }
 
@@ -74,13 +67,13 @@ namespace Castelos_e_ruinas {
                     coolDown--;
                 //tempo_disparo += dt;
                 if (tempo_disparo >= INTERVALO_DISPARO) {
-                    //atirar();
-                    tempo_disparo = 0.0f;
+                    atirar();
+                    tempo_disparo = 0;
                 }
                 atualizaBarraVida();
             }
 
-            /*void Dragao::atirar() {
+            void Dragao::atirar() {
                 //Garanti que tem projetil para atirar, que o jogador existe e que o projetil não está ativo (ainda não foi lançado)
                 if (pProjetil != NULL && jogador != NULL && !pProjetil->getAtivo()) {
                     sf::Vector2f posBoca(
@@ -90,7 +83,7 @@ namespace Castelos_e_ruinas {
 
                     pProjetil->lancar(posBoca, jogador);
                 }
-            }*/
+            }
 
             void Dragao::danificar(Jogador* pJog) {
                  if ((pJog != NULL) && (coolDown == 0)) {

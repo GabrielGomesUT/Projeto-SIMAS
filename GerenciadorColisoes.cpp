@@ -8,6 +8,7 @@
 #include "ListaEntidades.hpp"
 #include "ID.hpp"
 #include <cmath>
+#include "Projetil.hpp"
 //Nesse código, "ds" significa distância de sobreposição, representando a quantidade de sobreposição entre duas entidades em cada eixo (X e Y). 
 
 namespace Castelos_e_ruinas {
@@ -19,6 +20,7 @@ namespace Castelos_e_ruinas {
             pListaInimigos = new std::vector<Entidades::Personagens::Inimigo*>();
             pListaObstaculos = new std::vector<Entidades::Obstaculos::Obstaculo*>();
             pListaPisos = new std::vector<Entidades::Piso*>();
+            pListaProjeteis = new std::vector<Entidades::Projetil*>();
         }
 
         GerenciadorColisoes::~GerenciadorColisoes() {
@@ -26,6 +28,7 @@ namespace Castelos_e_ruinas {
             delete pListaInimigos;
             delete pListaObstaculos;
             delete pListaPisos;
+            delete pListaProjeteis;
         }
 
         void GerenciadorColisoes::conectaEntidades(Listas::ListaEntidades* LE){
@@ -40,6 +43,8 @@ namespace Castelos_e_ruinas {
                     pListaObstaculos->push_back(dynamic_cast<Entidades::Obstaculos::Obstaculo*>(pAux));
                 else if(pAux->getID() == IDs::ID::piso)
                     pListaPisos->push_back(dynamic_cast<Entidades::Piso*>(pAux));
+                else if(pAux->getID() == IDs::ID::projetil)
+                    pListaProjeteis->push_back(dynamic_cast<Entidades::Projetil*>(pAux));
             }
         }
 
@@ -214,12 +219,54 @@ namespace Castelos_e_ruinas {
             colisaoJogadorInimigo();
             colisaoPersonagemObstaculo();
             tratarColisaoBordas();
+            tratarColisoesJogsProj();
         }
+        
+        void GerenciadorColisoes::tratarColisoesJogsProj() {
+            if (pListaProjeteis == NULL) return;
 
+            for (std::size_t i = 0; i < pListaProjeteis->size(); i++) {
+                Entidades::Projetil* pProj = (*pListaProjeteis)[i];
+                if (pProj == NULL || !pProj->getAtivo()) continue;
+
+                //Colisão com Jogador
+                if (pListaJogadores != NULL) {
+                    for (std::size_t j = 0; j < pListaJogadores->size(); j++) {
+                        Entidades::Personagens::Jogador* pJogador = (*pListaJogadores)[j];
+                        if (pJogador != NULL && checaColisao(pProj, pJogador)) {
+                            pProj->danificar(pJogador);
+                            break;
+                        }
+                    }
+                }
+
+                if (!pProj->getAtivo()) continue;
+
+                //Colisão com Pisos (desativa para não atravessar o chão e paredes)
+                if (pListaPisos != NULL) {
+                    for (std::size_t j = 0; j < pListaPisos->size(); j++) {
+                        Entidades::Piso* pPiso = (*pListaPisos)[j];
+                        if (pPiso != NULL && checaColisao(pProj, pPiso)) {
+                            pProj->desativar();
+                            break;
+                        }
+                    }
+                }
+
+                if (!pProj->getAtivo()) continue;
+
+                //Colisão com Obstáculos 
+                if (pListaObstaculos != NULL) {
+                    for (std::size_t j = 0; j < pListaObstaculos->size(); j++) {
+                        Entidades::Obstaculos::Obstaculo* pObs = (*pListaObstaculos)[j];
+                        if (pObs != NULL && checaColisao(pProj, pObs)) {
+                            pProj->desativar();
+                            break;
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 
-///////////Talvez falte repulsão entre jogadores e inimigos, mas isso depende da lógica do jogo. 
-//A função "executar" chama as funções de colisão para verificar e tratar as colisões entre jogadores, inimigos e obstáculos.
-//Falta o dano de obstaculos, ex: espinhos
-//Projeteis e entre inimigos vou fazer
