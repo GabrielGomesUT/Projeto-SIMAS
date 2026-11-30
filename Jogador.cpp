@@ -120,6 +120,7 @@ namespace Castelos_e_ruinas{
                     atualizaPosicao();
                 gravidade();
             }
+            
             void Jogador::salvar(){
                 Personagem::salvarDataBuffer();
                 if(buffer != nullptr){
