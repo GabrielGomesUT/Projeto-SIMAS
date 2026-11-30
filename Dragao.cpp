@@ -3,10 +3,6 @@
 #include "Jogador.hpp"
 #include <cmath>
 
-
-
-//To pensando em usar "força" como uma resistencia do dragão, que o cavaleiro da menos dano dele
-
 namespace Castelos_e_ruinas {
     namespace Entidades {
         namespace Personagens {
@@ -49,8 +45,6 @@ namespace Castelos_e_ruinas {
 
                     sf::Vector2f posJogador = jogador->getSprite().getPosition();
                     sf::Vector2f posDragao = corpo.getPosition();
-
-                    //Acompanha o jogador no eixo X ou se move aleatorio
                     if (std::fabs(posJogador.x - posDragao.x) <= RAIO_PERSEGUICAO_X * 2.0f) {
                         persegueJogador(posJogador, posDragao);
                     } else {

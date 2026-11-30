@@ -145,12 +145,14 @@ namespace Castelos_e_ruinas{
                     pPrimeiro = pAux->getPRoximo();
                     delete pAux;
                     pAux = NULL;
+                    tam--;
                 }
                 else{
                     for(pAux = pPrimeiro ; pAux->getPRoximo() != NULL ; pAux = pAux->getPRoximo()){
                         if(pAux->getPRoximo()->getInfo() == pE){
                             pAux->setProx(pAux->getPRoximo()->getPRoximo());
                             delete pAux->getPRoximo();
+                            tam--;
                             break;
                         }                    
                     }

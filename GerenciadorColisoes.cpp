@@ -225,9 +225,9 @@ namespace Castelos_e_ruinas {
                 for (std::size_t i = 0; i < pListaProjeteis->size(); i++) {
                     Entidades::BolaDeFogo* pProjetil = (*pListaProjeteis)[i];
                     if(pProjetil->getPos().x < 0)
-                        pProjetil->setPos(sf::Vector2f(0.0f,pProjetil->getPos().y));
+                        pProjetil->desativar();
                     else if((pProjetil->getPos().x + pProjetil->getTam().x) > LARGURA_TELA)
-                        pProjetil->setPos(sf::Vector2f(LARGURA_TELA - pProjetil->getTam().x,pProjetil->getPos().y)); 
+                        pProjetil->desativar();
                 }
             }
         }
@@ -287,8 +287,3 @@ namespace Castelos_e_ruinas {
 
     }
 }
-
-///////////Talvez falte repulsão entre jogadores e inimigos, mas isso depende da lógica do jogo. 
-//A função "executar" chama as funções de colisão para verificar e tratar as colisões entre jogadores, inimigos e obstáculos.
-//Falta o dano de obstaculos, ex: espinhos
-//Projeteis e entre inimigos vou fazer

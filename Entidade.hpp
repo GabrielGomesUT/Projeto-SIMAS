@@ -15,7 +15,7 @@ namespace Castelos_e_ruinas{
             int coolDown;
             sf::Vector2f vel;
             static std::ostream* buffer;
-            void salvarDataBuffer();
+            void salvarDataBuffer();    // codigo adaptado dos videos do monitor Giovane Limas Salvi
             void inicializa(std::ifstream& buffer);
         public:
             Entidade(const sf::Vector2f pos,const sf::Vector2f tam,IDs::ID ID);

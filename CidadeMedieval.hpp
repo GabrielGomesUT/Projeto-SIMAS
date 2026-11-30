@@ -13,7 +13,7 @@ namespace Castelos_e_ruinas{
             void criarObstaculos();
             void criarZumbis(sf::Vector2i pos);
             void criarLamas(sf::Vector2i pos);
-            void criarEntidadeEspecifica(const IDs::ID ID, std::ifstream& arquivo);
+            void criarEntEspec(const IDs::ID ID, std::ifstream& arquivo);
         public:
             Cidade_Medieval();
             Cidade_Medieval(const std::string& caminhoArquivo);

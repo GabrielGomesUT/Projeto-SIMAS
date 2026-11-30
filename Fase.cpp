@@ -81,12 +81,12 @@ namespace Castelos_e_ruinas{
                     lista_entes.incluirEntidades(static_cast<Entidades::Entidade*>(pPiso));
                 }
                 else {
-                    criarEntidadeEspecifica(id, arquivo);
+                    criarEntEspec(id, arquivo);
                 }
 
-                if (pJog1 != NULL)
+                if (pJog1 != NULL && pJog1->getAtivo())
                     lista_entes.setJogEnt(pJog1);
-                if (pJog2 != NULL)
+                else if (pJog2 != NULL && pJog2->getAtivo())
                     lista_entes.setJogEnt(pJog2);
             }
 
@@ -101,7 +101,9 @@ namespace Castelos_e_ruinas{
             pJog1->setPos(sf::Vector2f(0.0f, ALTURA_TELA - 145.0f));
             pJog2->setPos(sf::Vector2f(60.0f, ALTURA_TELA - 145.0f));
             lista_entes.setJogEnt(pJog1);
-            lista_entes.setJogEnt(pJog2);
+            if (pJog2 != NULL && pJog2->getAtivo()){
+                lista_entes.setJogEnt(pJog2);
+            }
             lista_entes.incluirEntidades(static_cast<Entidades::Entidade*>(pJog1));
             lista_entes.incluirEntidades(static_cast<Entidades::Entidade*>(pJog2));
         }

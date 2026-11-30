@@ -10,7 +10,6 @@ namespace Castelos_e_ruinas{
         class EstadoJogar:public Estado{
         private:
             Fases::Fase* pFase;
-            IDs::ID ID_Fase;
         public:
             EstadoJogar(const IDs::ID ID);
             ~EstadoJogar();

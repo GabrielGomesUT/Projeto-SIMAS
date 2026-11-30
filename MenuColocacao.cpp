@@ -109,7 +109,6 @@ namespace Castelos_e_ruinas{
         void MenuColocacao::executar(){
             Gerenciadores::Gerenciador_Grafico* pGG = pGG->getGerenciadorGrafico();
             desenhar();
-            //pGG->desenharTitulo(titulo);
             desenharBotoes();
             desenharColocacao();
             

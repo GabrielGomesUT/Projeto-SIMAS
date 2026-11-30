@@ -70,9 +70,7 @@ namespace Castelos_e_ruinas{
         void MenuPause::executar(){
             if(pFase != NULL)
                 pFase->desenharEntidades();
-            //Gerenciadores::Gerenciador_Grafico* pGG = pGG->getGerenciadorGrafico();
             this->desenhar();
-            //pGG->getWindow()->draw(titulo);
             this->desenharBotoes();
         }
     }

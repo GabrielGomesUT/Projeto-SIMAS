@@ -78,10 +78,6 @@ namespace Castelos_e_ruinas{
         void MenuCarregarSave::apagarSave() {
             std::ofstream arquivo("../arquivo/save.txt", std::ios::out | std::ios::trunc);
             arquivo.close();
-
-            /*if (slot != NULL) {
-                slotsetTexto("Slot 1: Vazio"); // Se BotaoTexto tiver setTexto; caso contrário, recrie o slotSave
-            }*/
         }
 
         void MenuCarregarSave::selecionar() {
@@ -108,7 +104,6 @@ namespace Castelos_e_ruinas{
         void MenuCarregarSave::executar(){
             Gerenciadores::Gerenciador_Grafico* pGG = pGG->getGerenciadorGrafico();
             desenhar();
-            //pGG->desenharTitulo(titulo);
             desenharBotoes();
             desenharSlots();
         }

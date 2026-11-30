@@ -13,7 +13,7 @@ namespace Castelos_e_ruinas{
             void criarObstaculos();
             void criarDragoes(sf::Vector2i pos);
             void criarChamas(sf::Vector2i pos);
-            void criarEntidadeEspecifica(const IDs::ID ID, std::ifstream& arquivo);
+            void criarEntEspec(const IDs::ID ID, std::ifstream& arquivo);
         public:
             Castelo();
             Castelo(const std::string& caminhoArquivo);
