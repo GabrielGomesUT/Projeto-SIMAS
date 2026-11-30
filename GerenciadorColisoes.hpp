@@ -41,11 +41,7 @@ namespace Castelos_e_ruinas{
             ~GerenciadorColisoes();
 
             void conectaEntidades(Listas::ListaEntidades* LE);
-            //void conectaJogadores(std::vector<Entidades::Personagens::Jogador*>* pLJ) { pListaJogadores = pLJ; }
-            //void conectaInimigos(std::vector<Entidades::Personagens::Inimigo*>* pLI) { pListaInimigos = pLI; }
-            //void conectaObstaculos(std::vector<Entidades::Obstaculo*>* pLO) { pListaObstaculos = pLO; }
-
-            void executar();            
+            void executar();
         };
     }
 }

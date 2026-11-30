@@ -10,7 +10,7 @@ Gerenciador_Grafico::Gerenciador_Grafico(){     //código adaptado dos alunos Ma
     window->setFramerateLimit(144);
 }
 
-Gerenciador_Grafico::~Gerenciador_Grafico(){    //código adaptado dos alunos Marco Antônio Kochem Vendramin e Raphael Bassil Costa Geraldine do PETECO
+Gerenciador_Grafico::~Gerenciador_Grafico(){ 
    
 }
 

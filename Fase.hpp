@@ -37,7 +37,7 @@ namespace Castelos_e_ruinas{
             bool getConclusao();
             virtual void executar();
             void carregarJogada(const std::string& caminhoArquivo);
-            virtual void criarEntidadeEspecifica(const IDs::ID ID, std::ifstream& arquivo) = 0;
+            virtual void criarEntEspec(const IDs::ID ID, std::ifstream& arquivo) = 0;
         };
     }
 }

@@ -45,8 +45,6 @@ namespace Castelos_e_ruinas {
 
                     sf::Vector2f posJogador = jogador->getSprite().getPosition();
                     sf::Vector2f posDragao = corpo.getPosition();
-
-                    //Acompanha o jogador no eixo X ou se move aleatorio
                     if (std::fabs(posJogador.x - posDragao.x) <= RAIO_PERSEGUICAO_X * 2.0f) {
                         persegueJogador(posJogador, posDragao);
                     } else {

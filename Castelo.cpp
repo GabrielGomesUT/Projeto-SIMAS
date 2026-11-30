@@ -117,7 +117,7 @@ namespace Castelos_e_ruinas{
             lista_entes.incluirEntidades(static_cast<Entidades::Entidade*>(pLC));
         } 
 
-        void Castelo::criarEntidadeEspecifica(const IDs::ID ID, std::ifstream& arquivo){
+        void Castelo::criarEntEspec(const IDs::ID ID, std::ifstream& arquivo){
             static Entidades::Personagens::Dragao* ultimoDragao = NULL;
 
             if (ID == IDs::ID::dragao) {

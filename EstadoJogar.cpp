@@ -7,7 +7,7 @@ namespace Castelos_e_ruinas{
     namespace Estados{
 
         EstadoJogar::EstadoJogar(IDs::ID ID):
-        Estado(ID),pFase(NULL),ID_Fase(ID){
+        Estado(ID),pFase(NULL){
 
         }
 
@@ -19,13 +19,13 @@ namespace Castelos_e_ruinas{
         }
 
         void EstadoJogar::criarFase(){
-            if(ID_Fase == IDs::ID::cidadeMedieval){
+            if(this->getID() == IDs::ID::cidadeMedieval){
                 if(pFase != NULL){
                     delete pFase;
                 }
                 pFase = new Fases::Cidade_Medieval();
             }
-            else if (ID_Fase == IDs::ID::castelo){
+            else if (this->getID() == IDs::ID::castelo){
                 if(pFase != NULL){
                     delete pFase;
                 }
@@ -34,13 +34,13 @@ namespace Castelos_e_ruinas{
         }
 
         void EstadoJogar::criarFase(const std::string& caminhoArquivo){
-            if(ID_Fase == IDs::ID::cidadeMedieval){
+            if(this->getID() == IDs::ID::cidadeMedieval){
                 if(pFase != NULL){
                     delete pFase;
                 }
                 pFase = new Fases::Cidade_Medieval(caminhoArquivo);
             }
-            else if (ID_Fase == IDs::ID::castelo){
+            else if (this->getID() == IDs::ID::castelo){
                 if(pFase != NULL){
                     delete pFase;
                 }

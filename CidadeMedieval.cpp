@@ -112,7 +112,7 @@ namespace Castelos_e_ruinas{
             lista_entes.incluirEntidades(static_cast<Entidades::Entidade*>(pLama));
         }  
 
-        void Cidade_Medieval::criarEntidadeEspecifica(const IDs::ID ID, std::ifstream& arquivo){
+        void Cidade_Medieval::criarEntEspec(const IDs::ID ID, std::ifstream& arquivo){
 
             if (ID == IDs::ID::zumbi) {
                 Entidades::Personagens::Zumbi* pZum = new Entidades::Personagens::Zumbi(sf::Vector2f(0.0f, 0.0f), sf::Vector2f(50.0f, 70.0f));

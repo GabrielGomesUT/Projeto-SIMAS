@@ -64,7 +64,7 @@ namespace Castelos_e_ruinas{
             if((caracter >= 'a') && (caracter <= 'z') || 
             ((caracter >= 'A') && (caracter <= 'Z')) ||
             ((caracter >= '0') && (caracter <= '9')) ||
-            (caracter == ' ')){
+            (caracter == ' ') && aux.size() < 15){
                 aux += caracter;
                 nomeExibido.setInfo(aux);
             }
