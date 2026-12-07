@@ -4,6 +4,7 @@
 #include "GerenciadorGrafico.hpp"
 #include "MenuJogador.hpp"
 #include "EstadoMenu.hpp"
+// codigo adaptado dos videos do monitor Giovane Limas Salvi
 
 namespace Castelos_e_ruinas{
 

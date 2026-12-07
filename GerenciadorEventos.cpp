@@ -5,10 +5,11 @@
 #include "EstadoJogar.hpp"
 #include "EstadoMenu.hpp"
 #include "MenuFim.hpp"
+// codigo adaptado dos videos do monitor Giovane Limas Salvi
 
 namespace Castelos_e_ruinas{
 
-    namespace Gerenciadores{
+    namespace Gerenciadores{    
 
         Gerenciador_Eventos* Gerenciador_Eventos::pEvento(NULL);
 

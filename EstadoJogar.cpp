@@ -1,6 +1,7 @@
 #include "EstadoJogar.hpp"
 #include "CidadeMedieval.hpp"
 #include "Castelo.hpp"
+// codigo adaptado dos videos do monitor Giovane Limas Salvi
 
 namespace Castelos_e_ruinas{
 

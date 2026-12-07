@@ -40,7 +40,7 @@ namespace Castelos_e_ruinas{
             corpo.setFillColor(sf::Color::Black);
         }
 
-        void MenuFim::salvarColocacao(){
+        void MenuFim::salvarColocacao(){    // codigo adaptado dos videos do monitor Giovane Limas Salvi
             try{
                 arquivoEntrada.open("../arquivo/colocacao.txt",std::ios::app);  //ios::app evita sobreescreveer 
                 if (!arquivoEntrada.is_open()){

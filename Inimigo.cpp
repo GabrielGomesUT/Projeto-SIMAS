@@ -32,7 +32,7 @@ namespace Castelos_e_ruinas{
                     cerr<<"Ponteiro nulo passado por parametro"<<endl;
             }
 
-            void Inimigo::persegueJogador(sf::Vector2f posJog,sf::Vector2f posInim){
+            void Inimigo::persegueJogador(sf::Vector2f posJog,sf::Vector2f posInim){    // codigo adaptado dos videos do monitor Giovane Limas Salvi
                 if(posJog.x - posInim.x > 0.0f) // jogador a direita do inimigo
                     andar(false);
                 else    // jogador a esquerda do inimigo
@@ -58,7 +58,7 @@ namespace Castelos_e_ruinas{
                     cerr<<"Ponteiro para jogador nao inicializado"<<endl;
             }
 
-            void Inimigo::moverAleatorio(){
+            void Inimigo::moverAleatorio(){  // codigo adaptado dos videos do monitor Giovane Limas Salvi
                 if(podeAndar){
                     if(moveAleatorio == 0)
                         andar(false);

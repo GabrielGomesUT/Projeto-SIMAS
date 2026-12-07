@@ -24,7 +24,7 @@ namespace Castelos_e_ruinas {
             }
         }
 
-        void EstadoMenu::criarMenu(){
+        void EstadoMenu::criarMenu(){   // codigo adaptado dos videos do monitor Giovane Limas Salvi
             Estado* estadoAtual = pGEstado->getEstadoAtual();
             Fases::Fase* pFase = NULL;
             if(estadoAtual != NULL){

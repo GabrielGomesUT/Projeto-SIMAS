@@ -80,7 +80,7 @@ namespace Castelos_e_ruinas{
                 num_vidas--;
             }
 
-            void Personagem::atualizaPosicao(){
+            void Personagem::atualizaPosicao(){ // codigo adaptado dos videos do monitor Giovane Limas Salvi
                 if(paraEsquerda) //se o corpo estiver olhando para esquerda, anda para a esquerda, e vice-versa
                     x -= vel.x;
                 else
