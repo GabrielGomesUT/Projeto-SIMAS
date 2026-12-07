@@ -55,7 +55,7 @@ namespace Castelos_e_ruinas{
                 std::multimap<int, std::string> ordenados;
                 std::string linha;
 
-                while(std::getline(arquivo, linha)){ // <-- Faltava este loop para ler cada linha
+                while(std::getline(arquivo, linha)){
                     while(!linha.empty() && (linha.back() == ' ' || linha.back() == '\r')){
                         linha.pop_back();
                     }
