@@ -2,7 +2,7 @@
 #include <vector>
 #include <SFML/Graphics.hpp>
 
-namespace Castelos_e_ruinas{
+namespace Castelos_e_ruinas{    // codigo adaptado dos videos do monitor Giovane Limas Salvi
     namespace Entidades{
         class Entidade;
         class Piso;

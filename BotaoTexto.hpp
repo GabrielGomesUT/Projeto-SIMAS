@@ -7,7 +7,7 @@ namespace Castelos_e_ruinas{
 
     namespace Botoes{
 
-        class BotaoTexto:public Botao{
+        class BotaoTexto:public Botao{  // codigo adaptado dos videos do monitor Giovane Limas Salvi
         protected:
             Texto texto;
             sf::Color corSelecionado;

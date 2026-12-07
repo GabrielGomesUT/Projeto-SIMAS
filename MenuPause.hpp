@@ -6,7 +6,7 @@ namespace Castelos_e_ruinas{
 
     namespace Menus{
 
-        class MenuPause:public Menu{
+        class MenuPause:public Menu{    // codigo adaptado dos videos do monitor Giovane Limas Salvi
         private:
             Fases::Fase* pFase;
             void criarBotoes();

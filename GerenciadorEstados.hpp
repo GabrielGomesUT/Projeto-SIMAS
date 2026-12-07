@@ -29,7 +29,7 @@ namespace Castelos_e_ruinas{
             std::string caminhoArquivo;
             bool solo;
             bool transicao;
-            Gerenciador_Estados(); // Padrao Singleton para garantir unicidade do gerenciador de eventos
+            Gerenciador_Estados(); // Padrao Singleton para garantir unicidade do gerenciador de estados
         public:
             ~Gerenciador_Estados();
             static Gerenciador_Estados* getGerenciadorEstados();

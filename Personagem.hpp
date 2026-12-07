@@ -28,8 +28,7 @@ namespace Castelos_e_ruinas{
                 void operator--();
                 void andar(bool paraEsq);
                 void parar();
-                void atualizaPosicao(); // codigo adaptado dos videos do monitor Lucas Eduardo Bonâncio Skora
-                //void operator--();
+                void atualizaPosicao(); // codigo adaptado dos videos do monitor Giovane Limas Salvi
             };
         }
     }

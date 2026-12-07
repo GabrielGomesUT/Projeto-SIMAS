@@ -19,7 +19,7 @@ namespace Castelos_e_ruinas{
             std::ifstream arquivo;
             void criarBotoes();
             void criarFundo();
-            void criarColocacao();  // codigo adaptado dos videos do monitor Giovane Limas Salvi
+            void criarColocacao();
             void criarTexto(std::string String);
             void desenharColocacao();
         public:

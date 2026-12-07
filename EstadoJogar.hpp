@@ -7,7 +7,7 @@ namespace Castelos_e_ruinas{
 
     namespace Estados{
 
-        class EstadoJogar:public Estado{
+        class EstadoJogar:public Estado{    // codigo adaptado dos videos do monitor Giovane Limas Salvi
         private:
             Fases::Fase* pFase;
         public:

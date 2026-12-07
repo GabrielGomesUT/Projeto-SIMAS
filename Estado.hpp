@@ -6,7 +6,7 @@ namespace Castelos_e_ruinas{
 
     namespace Estados{
 
-        class Estado:public Ente{
+        class Estado:public Ente{   // codigo adaptado dos videos do monitor Giovane Limas Salvi
         protected:
             static Gerenciadores::Gerenciador_Estados* pGEstado;
         public:

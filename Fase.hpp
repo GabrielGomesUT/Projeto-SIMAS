@@ -5,6 +5,7 @@
 #include "Jogador.hpp"
 #include <fstream>
 #define TAM_TILE 60.0f
+ // implementacao do tilemap adaptado dos videos do monitor Giovane Limas Salvi
 
 namespace Castelos_e_ruinas{
 

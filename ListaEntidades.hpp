@@ -3,6 +3,7 @@
 #include "Entidade.hpp"
 #include "GerenciadorGrafico.hpp"
 #include "Jogador.hpp"
+// codigo adaptado dos videos do monitor Giovane Limas Salvi
 
 namespace Castelos_e_ruinas{
 

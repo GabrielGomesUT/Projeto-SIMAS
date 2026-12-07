@@ -4,10 +4,11 @@
 #include <iostream>
 #include "GerenciadorGrafico.hpp"
 using namespace std;
+// codigo adaptado dos videos do monitor Giovane Limas Salvi
 
 namespace Castelos_e_ruinas{
 
-    namespace Gerenciadores{
+    namespace Gerenciadores{  
 
         Gerenciador_Estados* Gerenciador_Estados::pEstado = NULL;
 

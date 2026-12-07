@@ -20,7 +20,7 @@ namespace Castelos_e_ruinas{
             setPos(sf::Vector2f(x, y));
         }
 
-        void Entidade::salvarDataBuffer(){
+        void Entidade::salvarDataBuffer(){  // codigo adaptado dos videos do monitor Giovane Limas Salvi
             if(buffer != NULL){
                 *buffer << static_cast<int>(id) << " " << x << " " << y << " " << ativo << " " << vel.x << " " << vel.y << " " << coolDown << " ";
             }

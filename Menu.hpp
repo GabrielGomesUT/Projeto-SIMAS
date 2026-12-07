@@ -12,7 +12,7 @@
 namespace Castelos_e_ruinas{
 
     namespace Menus{
-        class Menu:public Ente{
+        class Menu:public Ente{ // codigo adaptado dos videos do monitor Giovane Limas Salvi
         protected:
             list<Botoes::Botao*> listaBotao;
             list<Botoes::Botao*>::iterator it;
